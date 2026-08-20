@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UNO Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c1520;
+  --bg2: #111e2e;
+  --bg3: #18293d;
+  --surface: #1a2d42;
+  --surface2: #213550;
+  --gold: #f0b429;
+  --gold2: #c88a00;
+  --gold-glow: rgba(240,180,41,0.35);
+  --red: #e53935;
+  --green: #43a047;
+  --blue: #1e88e5;
+  --yellow: #fdd835;
+  --text: #e8f0fe;
+  --text2: #7a9ab8;
+  --shadow: 0 8px 32px rgba(0,0,0,0.6);
+  --card-w: 72px;
+  --card-h: 108px;
+  --radius: 14px;
+  --card-radius: 10px;
+  --trans: cubic-bezier(.4,0,.2,1);
+}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+:root[data-theme="light"] {
+  --bg: #eef2f7;
+  --bg2: #e4eaf2;
+  --bg3: #d8e1ec;
+  --surface: #ffffff;
+  --surface2: #f4f7fb;
+  --text: #0d1b2a;
+  --text2: #4a6080;
+  --shadow: 0 8px 32px rgba(0,0,0,0.10);
+  --gold-glow: rgba(240,180,41,0.22);
+}
+:root[data-theme="light"] body { background: var(--bg); }
+:root[data-theme="light"] #splash {
+  background: radial-gradient(ellipse at 50% 25%, #b8d0eb 0%, #dce8f5 70%);
+}
+:root[data-theme="light"] #home { background: var(--bg); }
+:root[data-theme="light"] #room { background: var(--bg); }
+:root[data-theme="light"] .home-header {
+  background: linear-gradient(160deg, var(--surface) 0%, var(--bg2) 100%);
+  border-bottom-color: rgba(0,0,0,0.06);
+  box-shadow: 0 1px 0 rgba(240,180,41,0.12), 0 4px 18px rgba(0,0,0,0.07);
+}
+:root[data-theme="light"] .home-nav {
+  background: var(--surface);
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+:root[data-theme="light"] .home-logo-mini { box-shadow: 0 3px 12px rgba(229,57,53,0.3); }
+:root[data-theme="light"] .nav-btn { color: var(--text2); }
+:root[data-theme="light"] .auth-box {
+  background: rgba(255,255,255,0.97);
+  border-color: rgba(0,0,0,0.07);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.12);
+}
+:root[data-theme="light"] .auth-tabs { background: var(--bg3); }
+:root[data-theme="light"] .auth-tab { color: var(--text2); }
+:root[data-theme="light"] .auth-tab.active { background: #fff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+:root[data-theme="light"] .inp {
+  background: var(--bg3);
+  border-color: rgba(0,0,0,0.10);
+  color: var(--text);
+}
+:root[data-theme="light"] .inp::placeholder { color: var(--text2); }
+:root[data-theme="light"] .btn-outline { color: var(--text); border-color: rgba(0,0,0,0.14); }
+:root[data-theme="light"] .btn-outline:hover { border-color: rgba(0,0,0,0.30); }
+:root[data-theme="light"] .room-card {
+  background: var(--surface);
+  border-color: rgba(0,0,0,0.06);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+:root[data-theme="light"] .room-card:hover { background: var(--surface2); border-color: rgba(240,180,41,0.35); box-shadow: 0 6px 20px rgba(0,0,0,0.10); }
+:root[data-theme="light"] .lb-card { background: var(--surface); border-color: rgba(0,0,0,0.06); }
+:root[data-theme="light"] .qa-btn-create { background: linear-gradient(145deg, rgba(240,180,41,0.10), rgba(240,180,41,0.04)); border-color: rgba(240,180,41,0.35); box-shadow: none; }
+:root[data-theme="light"] .qa-btn-create:hover { background: rgba(240,180,41,0.2); box-shadow: none; }
+:root[data-theme="light"] .qa-btn-join   { background: linear-gradient(145deg, rgba(30,136,229,0.10), rgba(30,136,229,0.04)); border-color: rgba(30,136,229,0.35); box-shadow: none; }
+:root[data-theme="light"] .qa-btn-join:hover { background: rgba(30,136,229,0.2); box-shadow: none; }
+:root[data-theme="light"] .filter-chip { background: var(--bg3); border-color: rgba(0,0,0,0.08); color: var(--text2); }
+:root[data-theme="light"] .filter-fade-r { background: linear-gradient(to left, transparent, var(--bg)); }
+:root[data-theme="light"] .filter-fade-l { background: linear-gradient(to right, transparent, var(--bg)); }
+:root[data-theme="light"] .section-count { background: var(--bg3); }
+:root[data-theme="light"] .modal { background: var(--surface); border-color: rgba(0,0,0,0.07); }
+:root[data-theme="light"] .type-opt { border-color: rgba(0,0,0,0.10); color: var(--text2); }
+:root[data-theme="light"] .type-opt.selected { border-color: var(--gold); color: var(--gold); background: rgba(240,180,41,0.07); }
+:root[data-theme="light"] .pc-btn { background: var(--bg3); border-color: rgba(0,0,0,0.10); color: var(--text); }
+:root[data-theme="light"] .room-header { background: var(--surface); border-bottom-color: rgba(0,0,0,0.06); }
+:root[data-theme="light"] .room-footer { background: var(--surface); border-top-color: rgba(0,0,0,0.06); }
+:root[data-theme="light"] .back-btn { background: var(--bg3); border-color: rgba(0,0,0,0.10); color: var(--text2); }
+:root[data-theme="light"] .icon-btn { background: var(--bg3); border-color: rgba(0,0,0,0.10); color: var(--text2); }
+:root[data-theme="light"] .player-slot { background: var(--surface2); border-color: rgba(0,0,0,0.08); }
+:root[data-theme="light"] .player-slot.me { border-color: var(--gold); background: rgba(240,180,41,0.05); }
+:root[data-theme="light"] .room-rules-box { background: var(--bg3); }
+:root[data-theme="light"] .chat-panel { background: var(--surface); }
+:root[data-theme="light"] .chat-header { background: linear-gradient(to bottom, var(--surface2) 0%, var(--surface) 100%); border-bottom-color: rgba(0,0,0,0.06); }
+:root[data-theme="light"] .chat-msg.other .msg-bubble { background: var(--bg3); color: var(--text); }
+:root[data-theme="light"] .chat-inp { background: var(--bg3); color: var(--text); border-color: rgba(0,0,0,0.08); }
+:root[data-theme="light"] .notif { background: rgba(255,255,255,0.98); border-color: rgba(0,0,0,0.08); color: var(--text); }
+:root[data-theme="light"] .confirm-box { background: var(--surface); border-color: rgba(0,0,0,0.07); }
+:root[data-theme="light"] .win-box { background: var(--surface); border-color: rgba(240,180,41,0.25); }
+:root[data-theme="light"] .color-picker-box { background: var(--surface); border-color: rgba(0,0,0,0.07); }
+:root[data-theme="light"] ::-webkit-scrollbar-thumb { background: var(--bg3); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Allow screens to scroll internally where needed */
+.screen-scrollable { overflow-y: auto !important; }
+input, button, select { font-family: inherit; }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ============================================================
+   SCREEN TRANSITIONS
+   ============================================================ */
+.screen {
+  display: none; width: 100vw; height: 100dvh; overflow: hidden;
+  position: absolute; inset: 0;
+}
+.screen.active {
+  display: flex; flex-direction: column;
+  animation: screenIn .35s var(--trans) both;
+}
+.screen.slide-out {
+  animation: screenOut .3s var(--trans) both;
+}
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   }
+}
+@keyframes screenOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-12px) scale(.97); }
+}
+
+/* ============================================================
+   SPLASH / AUTH
+   ============================================================ */
+#splash {
+  background: radial-gradient(ellipse at 50% 25%, #1a3050 0%, #080f1a 70%);
+  align-items: stretch; justify-content: flex-start;
+  position: relative; overflow-y: auto !important; overflow-x: hidden;
+  height: 100dvh;
+}
+.splash-bg-cards { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.splash-bg-card {
+  position: absolute; width: 56px; height: 84px;
+  border-radius: 8px; opacity: 0.07;
+  animation: floatCard 9s ease-in-out infinite;
+}
+@keyframes floatCard {
+  0%,100% { transform: translateY(0) rotate(var(--rot)); }
+  50%      { transform: translateY(-22px) rotate(calc(var(--rot) + 6deg)); }
+}
+.splash-content {
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  z-index: 1; padding: 32px 20px 40px;
+  width: 100%; box-sizing: border-box;
+}
+.splash-logo-box {
+  width: 135px; height: 185px; border-radius: 20px;
+  background: linear-gradient(150deg, #ef5350 0%, #e53935 40%, #b71c1c 100%);
+  box-shadow:
+    0 0 0 4px white,
+    0 0 0 6px rgba(229,57,53,0.4),
+    0 16px 52px rgba(229,57,53,0.55),
+    0 0 80px rgba(229,57,53,0.2);
+  animation: logoBounce 2.5s ease-in-out infinite;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; flex-shrink: 0;
+}
+.uno-card-oval {
+  position: absolute; width: 115px; height: 168px;
+  border-radius: 50%; border: 3px solid rgba(255,255,255,0.18);
+  background: linear-gradient(135deg, rgba(0,0,0,0.25) 0%, rgba(255,255,255,0.06) 50%, rgba(0,0,0,0.25) 100%);
+  transform: rotate(-25deg);
+}
+.uno-card-text {
+  font-size: 58px; font-weight: 900; color: white; z-index: 2;
+  font-style: italic; letter-spacing: -2px;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.45), -1px -1px 0 rgba(255,255,255,0.15);
+}
+.uno-card-corner {
+  position: absolute; font-size: 16px; font-weight: 900; color: white; z-index: 2;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.4); font-style: italic; line-height: 1;
+}
+.uno-card-corner.tl { top: 9px; left: 11px; }
+.uno-card-corner.br { bottom: 9px; right: 11px; transform: rotate(180deg); }
+@keyframes logoBounce { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+.splash-title {
+  font-size: 34px; font-weight: 900; letter-spacing: 3px;
+  background: linear-gradient(135deg, #f0b429 0%, #fff 50%, #f0b429 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-align: center; line-height: 1;
+}
+.splash-subtitle { color: var(--text2); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-align: center; margin-top: 4px; }
+
+/* Auth box */
+.auth-box {
+  background: rgba(26,45,66,0.9);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 22px; padding: 26px 28px; width: min(340px, 92vw);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7); display: flex; flex-direction: column; gap: 12px;
+  backdrop-filter: blur(16px);
+}
+.auth-box h2 { font-size: 20px; font-weight: 800; text-align: center; }
+.auth-tabs { display: flex; gap: 0; background: var(--bg3); border-radius: 10px; padding: 3px; }
+.auth-tab {
+  flex: 1; padding: 8px; text-align: center; border-radius: 8px;
+  cursor: pointer; font-size: 13px; font-weight: 700; color: var(--text2);
+  transition: all .2s var(--trans); border: none; background: none;
+}
+.auth-tab.active { background: var(--surface2); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+.inp {
+  width: 100%; padding: 12px 14px; border-radius: 11px;
+  border: 1.5px solid rgba(255,255,255,0.08); background: var(--bg3);
+  color: var(--text); font-size: 14px; outline: none; transition: border .2s, box-shadow .2s;
+}
+.inp:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240,180,41,0.15); }
+.inp::placeholder { color: var(--text2); }
+/* Remove blue selection outline on focus */
+.inp:focus-visible { outline: none; }
+.btn {
+  padding: 12px 20px; border-radius: 11px; border: none; cursor: pointer;
+  font-size: 14px; font-weight: 700; letter-spacing: .4px;
+  transition: all .2s var(--trans); outline: none; width: 100%;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+  color: #12100a; box-shadow: 0 4px 18px var(--gold-glow);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,180,41,0.5); }
+.btn-primary:active { transform: translateY(0); }
+.btn-outline { background: transparent; color: var(--text); border: 1.5px solid rgba(255,255,255,0.14); }
+.btn-outline:hover { border-color: rgba(255,255,255,0.35); }
+.btn-danger { background: linear-gradient(135deg, #e53935, #b71c1c); color: #fff; box-shadow: 0 4px 16px rgba(229,57,53,0.4); }
+.btn-danger:hover { transform: translateY(-1px); }
+.auth-err { color: #ef5350; font-size: 12px; text-align: center; min-height: 16px; }
+
+/* ============================================================
+   HOME
+   ============================================================ */
+#home { background: var(--bg); overflow: hidden; }
+#home .home-body { overscroll-behavior: contain; }
+.home-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 16px;
+  background: linear-gradient(160deg, var(--surface) 0%, var(--bg2) 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 1px 0 rgba(240,180,41,0.18), 0 6px 28px rgba(0,0,0,0.35);
+  flex-shrink: 0; position: relative; z-index: 20;
+}
+.home-logo-row { display: flex; align-items: center; gap: 10px; }
+.home-logo-mini {
+  width: 30px; height: 42px; border-radius: 7px;
+  background: linear-gradient(150deg, #ef5350 0%, #e53935 40%, #b71c1c 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; flex-shrink: 0;
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 3.5px rgba(229,57,53,0.45),
+    0 6px 20px rgba(229,57,53,0.55);
+}
+.home-logo-mini .mini-oval {
+  position: absolute; width: 26px; height: 38px;
+  border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.18);
+  background: linear-gradient(135deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0.22) 100%);
+  transform: rotate(-25deg);
+}
+.home-logo-mini .mini-text {
+  font-size: 11px; font-weight: 900; color: white; z-index: 2;
+  font-style: italic; letter-spacing: -0.5px;
+  text-shadow: 1.5px 1.5px 0 rgba(0,0,0,0.45);
+}
+.home-logo-mini .mini-corner {
+  position: absolute; font-size: 6px; font-weight: 900; color: white; z-index: 2;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.4); font-style: italic; line-height: 1;
+}
+.home-logo-mini .mini-corner.tl { top: 3px; left: 4px; }
+.home-logo-mini .mini-corner.br { bottom: 3px; right: 4px; transform: rotate(180deg); }
+.home-title {
+  font-size: 18px; font-weight: 900; letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--gold) 0%, #ffe9a0 50%, var(--gold) 100%);
+  background-size: 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: titleShimmer 5s linear infinite;
+}
+@keyframes titleShimmer { 0% { background-position: 100%; } 100% { background-position: -100%; } }
+.home-user { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.15); }
+.home-username { font-size: 13px; font-weight: 700; }
+.home-wins { font-size: 11px; color: var(--gold); font-weight: 600; }
+
+/* Nav */
+.home-nav {
+  display: flex; gap: 0; background: var(--surface);
+  border-bottom: 1px solid rgba(255,255,255,0.05); flex-shrink: 0;
+}
+.nav-btn {
+  flex: 1; padding: 13px 0; text-align: center; font-size: 12px; font-weight: 700;
+  color: var(--text2); cursor: pointer; position: relative; transition: color .2s;
+  border: none; background: none; letter-spacing: .3px;
+}
+.nav-btn.active { color: var(--gold); }
+.nav-btn.active::after {
+  content: ''; position: absolute; bottom: 0; left: 25%; right: 25%;
+  height: 2.5px; background: var(--gold); border-radius: 2px;
+  animation: navUnderline .25s var(--trans) both;
+}
+@keyframes navUnderline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.home-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.home-body::-webkit-scrollbar { width: 3px; }
+.home-body::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 2px; }
+.tab-panel { display: none; flex-direction: column; gap: 12px; }
+.tab-panel.active { display: flex; animation: panelIn .3s var(--trans) both; }
+@keyframes panelIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+/* Quick actions */
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qa-btn {
+  padding: 18px 10px; border-radius: 16px; text-align: center;
+  cursor: pointer; transition: all .2s var(--trans); border: 1.5px solid;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: none; width: 100%;
+}
+.qa-btn-create {
+  background: linear-gradient(145deg, rgba(240,180,41,0.18), rgba(240,180,41,0.08));
+  border-color: rgba(240,180,41,0.5);
+}
+.qa-btn-create:hover { background: rgba(240,180,41,0.28); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(240,180,41,0.18); }
+.qa-btn-join {
+  background: linear-gradient(145deg, rgba(30,136,229,0.18), rgba(30,136,229,0.08));
+  border-color: rgba(30,136,229,0.5);
+}
+.qa-btn-join:hover { background: rgba(30,136,229,0.28); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30,136,229,0.18); }
+.qa-icon { font-size: 26px; }
+.qa-label { font-size: 13px; font-weight: 800; color: var(--text); }
+.qa-sub { font-size: 11px; color: var(--text2); }
+
+/* Dark mode: bright filled buttons */
+:root[data-theme="dark"] .qa-btn-create {
+  background: linear-gradient(145deg, #f5c842, #e6a800);
+  border-color: transparent;
+  box-shadow: 0 4px 18px rgba(240,180,41,0.35);
+}
+:root[data-theme="dark"] .qa-btn-create:hover {
+  background: linear-gradient(145deg, #ffd84d, #f0b429);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(240,180,41,0.5);
+}
+:root[data-theme="dark"] .qa-btn-create .qa-label { color: #12100a; }
+:root[data-theme="dark"] .qa-btn-create .qa-sub   { color: rgba(18,16,10,0.65); }
+:root[data-theme="dark"] .qa-btn-create .qa-icon  { filter: none; }
+:root[data-theme="dark"] .qa-btn-join {
+  background: linear-gradient(145deg, #42a5f5, #1565c0);
+  border-color: transparent;
+  box-shadow: 0 4px 18px rgba(30,136,229,0.35);
+}
+:root[data-theme="dark"] .qa-btn-join:hover {
+  background: linear-gradient(145deg, #64b5f6, #1e88e5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30,136,229,0.5);
+}
+:root[data-theme="dark"] .qa-btn-join .qa-label { color: #fff; }
+:root[data-theme="dark"] .qa-btn-join .qa-sub   { color: rgba(255,255,255,0.65); }
+
+/* Section headers — شيك ومتقسم */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px; gap: 10px;
+}
+.section-header-left { display: flex; align-items: center; gap: 8px; }
+.section-title {
+  font-size: 12px; font-weight: 800; color: var(--text);
+  text-transform: uppercase; letter-spacing: 1.4px;
+}
+.section-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(to left, transparent, rgba(255,255,255,0.07));
+}
+:root[data-theme="light"] .section-line {
+  background: linear-gradient(to left, transparent, rgba(0,0,0,0.08));
+}
+.section-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(240,180,41,0.5);
+}
+.section-count {
+  font-size: 11px; color: var(--text2); background: var(--bg3);
+  padding: 2px 9px; border-radius: 20px; font-weight: 700;
+}
+
+/* Filter row with gradient fade */
+.filter-wrap { position: relative; }
+.filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.filter-fade-r {
+  position: absolute; top: 0; left: 0; bottom: 3px; width: 40px;
+  background: linear-gradient(to left, transparent, var(--bg));
+  pointer-events: none; border-radius: 0 0 0 4px;
+}
+.filter-fade-l {
+  position: absolute; top: 0; right: 0; bottom: 3px; width: 40px;
+  background: linear-gradient(to right, transparent, var(--bg));
+  pointer-events: none;
+}
+.filter-chip {
+  padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  white-space: nowrap; cursor: pointer; transition: all .2s;
+  border: 1px solid rgba(255,255,255,0.1); color: var(--text2); background: var(--bg3);
+  flex-shrink: 0;
+}
+.filter-chip.active { background: var(--gold); color: #12100a; border-color: var(--gold); }
+
+/* Room cards */
+.room-list { display: flex; flex-direction: column; gap: 8px; }
+.room-card {
+  background: var(--surface); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  transition: all .2s var(--trans);
+  display: flex; align-items: center; gap: 14px;
+  animation: cardIn .3s var(--trans) both;
+}
+@keyframes cardIn { from { opacity:0; transform: translateX(-8px); } to { opacity:1; transform: translateX(0); } }
+.room-card:hover { background: var(--surface2); border-color: rgba(240,180,41,0.25); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+.room-host-av { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; font-size: 19px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; border: 2px solid rgba(255,255,255,0.12); }
+.room-info { flex: 1; }
+.room-host-name { font-size: 14px; font-weight: 800; }
+.room-id { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.room-right { text-align: left; flex-shrink: 0; }
+.room-players { font-size: 14px; font-weight: 800; }
+.room-status-chip { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; margin-top: 4px; display: inline-block; }
+.chip-waiting { background: rgba(67,160,71,0.18); color: #81c784; }
+.chip-ingame  { background: rgba(229,57,53,0.18); color: #ef9a9a; }
+.chip-private { background: rgba(240,180,41,0.18); color: var(--gold); }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text2); }
+.empty-state .es-icon { font-size: 44px; margin-bottom: 10px; }
+.empty-state p { font-size: 13px; }
+
+/* Leaderboard */
+.leaderboard-list { display: flex; flex-direction: column; gap: 0; }
+
+/* بودييوم للمراكز الثلاثة الأولى */
+.lb-podium {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px; margin-bottom: 16px; align-items: end;
+}
+.lb-podium-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 8px 12px; border-radius: 18px;
+  background: var(--surface); border: 1px solid rgba(255,255,255,0.07);
+  position: relative; transition: all .2s;
+  text-align: center;
+}
+.lb-podium-card:hover { transform: translateY(-3px); }
+.lb-podium-card.rank-1 {
+  padding-top: 18px; padding-bottom: 16px;
+  background: linear-gradient(160deg, rgba(240,180,41,0.12) 0%, var(--surface) 100%);
+  border-color: rgba(240,180,41,0.3);
+  box-shadow: 0 4px 20px rgba(240,180,41,0.12);
+}
+.lb-podium-card.rank-2 {
+  background: linear-gradient(160deg, rgba(192,192,192,0.08) 0%, var(--surface) 100%);
+  border-color: rgba(192,192,192,0.2);
+}
+.lb-podium-card.rank-3 {
+  background: linear-gradient(160deg, rgba(205,127,50,0.08) 0%, var(--surface) 100%);
+  border-color: rgba(205,127,50,0.2);
+}
+.lb-podium-medal {
+  font-size: 22px; line-height: 1; margin-bottom: 2px;
+}
+.lb-podium-av {
+  width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 18px; color: #fff;
+  border: 2.5px solid rgba(255,255,255,0.15);
+}
+.lb-podium-card.rank-1 .lb-podium-av {
+  width: 52px; height: 52px; font-size: 22px;
+  border-color: rgba(240,180,41,0.5);
+  box-shadow: 0 0 14px rgba(240,180,41,0.3);
+}
+.lb-podium-name {
+  font-size: 12px; font-weight: 800; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 100%;
+}
+.lb-podium-wins {
+  font-size: 15px; font-weight: 900; color: var(--gold); line-height: 1;
+}
+.lb-podium-wins-lbl { font-size: 9px; color: var(--text2); margin-top: 1px; }
+.lb-podium-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  border-radius: 0 0 18px 18px;
+}
+.rank-1 .lb-podium-bar { background: linear-gradient(90deg, #f0b429, #ffe566); }
+.rank-2 .lb-podium-bar { background: linear-gradient(90deg, #9e9e9e, #e0e0e0); }
+.rank-3 .lb-podium-bar { background: linear-gradient(90deg, #a0673a, #cd7f32); }
+
+/* بقية الترتيب */
+.lb-rest-header {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 10px; padding: 6px 14px;
+  font-size: 9px; font-weight: 800; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 1.2px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 4px;
+}
+:root[data-theme="light"] .lb-rest-header { border-bottom-color: rgba(0,0,0,0.05); }
+.lb-card {
+  display: grid; grid-template-columns: 36px auto 1fr auto;
+  align-items: center; gap: 10px;
+  padding: 11px 14px; border-radius: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background .15s;
+  animation: cardIn .3s var(--trans) both;
+}
+.lb-card:last-child { border-bottom: none; border-radius: 0 0 16px 16px; }
+.lb-card:first-child { border-radius: 16px 16px 0 0; }
+.lb-card:first-child:last-child { border-radius: 16px; }
+.lb-card:hover { background: var(--surface2); }
+.lb-card.lb-me { background: rgba(240,180,41,0.05); }
+.lb-list-wrap {
+  background: var(--surface); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px; overflow: hidden;
+}
+:root[data-theme="light"] .lb-list-wrap { border-color: rgba(0,0,0,0.06); }
+:root[data-theme="light"] .lb-card { border-bottom-color: rgba(0,0,0,0.04); }
+.lb-rank { font-size: 13px; font-weight: 900; text-align: center; }
+.lb-rank-4, .lb-rank-5, .lb-rank-6, .lb-rank-7, .lb-rank-8, .lb-rank-9, .lb-rank-10 { color: var(--text2); }
+.lb-av-wrap { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #fff; }
+.lb-info { flex: 1; min-width: 0; }
+.lb-name { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-stats { font-size: 10px; color: var(--text2); margin-top: 1px; }
+.lb-wins-wrap { text-align: left; }
+.lb-wins { font-size: 15px; font-weight: 900; color: var(--gold); line-height: 1.1; }
+.lb-wins-label { font-size: 9px; color: var(--text2); }
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+  display: none; align-items: center; justify-content: center;
+  z-index: 100; backdrop-filter: blur(6px);
+}
+.modal-overlay.open { display: flex; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.modal {
+  background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px; padding: 28px; width: min(320px,92vw);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+  animation: modalIn .25s var(--trans) both;
+  display: flex; flex-direction: column; gap: 10px;
+}
+@keyframes modalIn { from { transform: scale(.88) translateY(20px); opacity:0; } to { transform: scale(1) translateY(0); opacity:1; } }
+.modal h2 { font-size: 19px; font-weight: 900; text-align: center; margin-bottom: 4px; }
+.room-type-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.type-opt {
+  padding: 14px 10px; border-radius: 13px; text-align: center; cursor: pointer;
+  border: 1.5px solid rgba(255,255,255,0.1); transition: all .2s;
+  font-size: 12px; font-weight: 700; color: var(--text2);
+}
+.type-opt.selected { border-color: var(--gold); color: var(--gold); background: rgba(240,180,41,0.1); }
+.type-opt .to-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+.player-count-row { display: flex; align-items: center; gap: 10px; }
+.pc-label { font-size: 13px; color: var(--text2); flex: 1; }
+.pc-val { font-size: 17px; font-weight: 900; color: var(--gold); min-width: 28px; text-align: center; }
+.pc-btns { display: flex; gap: 6px; }
+.pc-btn {
+  width: 33px; height: 33px; border-radius: 9px;
+  border: 1px solid rgba(255,255,255,0.14); background: var(--bg3);
+  color: var(--text); cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s; line-height: 1;
+}
+.pc-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ============================================================
+   ROOM LOBBY
+   ============================================================ */
+#room { background: var(--bg); overflow: hidden; }
+#room .room-body { overscroll-behavior: contain; }
+.room-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px; background: var(--surface);
+  border-bottom: 1px solid rgba(255,255,255,0.06); flex-shrink: 0;
+}
+.back-btn {
+  width: 38px; height: 38px; border-radius: 11px;
+  border: 1px solid rgba(255,255,255,0.1); background: var(--bg3);
+  cursor: pointer; font-size: 16px; display: flex; align-items: center;
+  justify-content: center; color: var(--text2); transition: all .2s; flex-shrink: 0;
+}
+.back-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+.room-header-info { flex: 1; }
+.room-header-title { font-size: 16px; font-weight: 900; }
+.room-header-id { font-size: 11px; color: var(--text2); cursor: pointer; margin-top: 2px; }
+.room-header-btns { display: flex; gap: 8px; }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 11px;
+  border: 1px solid rgba(255,255,255,0.1); background: var(--bg3);
+  cursor: pointer; font-size: 16px; display: flex; align-items: center;
+  justify-content: center; color: var(--text2); transition: all .2s;
+}
+.icon-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+.room-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.players-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.player-slot {
+  background: var(--surface); border: 1.5px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 14px; display: flex; flex-direction: column;
+  align-items: center; gap: 7px; text-align: center; min-height: 115px;
+  position: relative; transition: all .3s var(--trans);
+}
+.player-slot.empty { border-style: dashed; opacity: 0.35; justify-content: center; }
+.player-slot.me { border-color: var(--gold); background: rgba(240,180,41,0.06); }
+.slot-av { width: 48px; height: 48px; border-radius: 50%; font-size: 22px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; border: 2px solid rgba(255,255,255,0.15); }
+.slot-name { font-size: 13px; font-weight: 800; }
+.slot-badge { font-size: 10px; color: var(--text2); font-weight: 600; }
+.host-crown { position: absolute; top: 7px; left: 9px; font-size: 14px; }
+.kick-btn {
+  position: absolute; top: 6px; right: 8px; font-size: 10px; color: #ef5350;
+  cursor: pointer; background: rgba(229,57,53,0.15); border: 1px solid rgba(229,57,53,0.3);
+  border-radius: 7px; padding: 3px 7px; display: none; font-weight: 700; transition: all .2s;
+}
+.kick-btn:hover { background: rgba(229,57,53,0.3); }
+.player-slot:hover .kick-btn { display: block; }
+
+.room-footer { padding: 14px 16px; flex-shrink: 0; border-top: 1px solid rgba(255,255,255,0.05); background: var(--surface); }
+.waiting-text { text-align: center; color: var(--text2); font-size: 13px; margin-bottom: 10px; font-weight: 600; }
+.dots { display: inline-flex; gap: 4px; margin-left: 6px; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text2); animation: dotPulse 1.4s infinite; }
+.dot:nth-child(2) { animation-delay: .2s; } .dot:nth-child(3) { animation-delay: .4s; }
+@keyframes dotPulse { 0%,80%,100% { opacity:.25; transform: scale(.7); } 40% { opacity:1; transform: scale(1); } }
+.room-rules-box { background: var(--bg3); border-radius: 14px; padding: 13px 15px; font-size: 12px; color: var(--text2); display: flex; flex-direction: column; gap: 7px; }
+.room-rules-box h4 { font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+.rule-row { display: flex; align-items: center; justify-content: space-between; }
+
+/* ============================================================
+   GAME SCREEN
+   ============================================================ */
+#game {
+  background: radial-gradient(ellipse at 50% 45%, #0e2b1f 0%, #071410 55%, #040b09 100%);
+  position: relative; overflow: hidden;
+}
+.game-table { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+/* Opponents row */
+.opponents-row { display: flex; justify-content: center; align-items: flex-start; gap: 14px; padding: 10px 14px; flex-shrink: 0; flex-wrap: wrap; }
+.opponent-panel { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; }
+.opp-av {
+  width: 42px; height: 42px; border-radius: 50%; font-size: 17px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 900; position: relative; transition: all .3s;
+  border: 2.5px solid rgba(255,255,255,0.1);
+}
+.opp-avatar-emoji { font-size: 22px; line-height: 1; }
+.opp-av.active-turn {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(240,180,41,0.25), 0 0 24px rgba(240,180,41,0.5);
+  animation: activePulse 1.1s ease-in-out infinite;
+}
+@keyframes activePulse {
+  0%,100% { box-shadow: 0 0 0 3px rgba(240,180,41,0.25), 0 0 20px rgba(240,180,41,0.4); }
+  50%      { box-shadow: 0 0 0 4px rgba(240,180,41,0.5), 0 0 36px rgba(240,180,41,0.7); }
+}
+.opp-name { font-size: 10px; font-weight: 700; color: var(--text2); max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.opp-cards { display: flex; justify-content: center; }
+.opp-card-back { width: 21px; height: 32px; border-radius: 4px; background: linear-gradient(135deg, #1a1a2e, #2d2d5e); border: 1.5px solid rgba(255,255,255,0.18); margin: 0 -4px; box-shadow: 1px 1px 4px rgba(0,0,0,0.4); }
+.opp-card-count { font-size: 10px; font-weight: 700; color: var(--text2); text-align: center; }
+
+/* Center table */
+.table-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; gap: 8px; }
+.table-info-row { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.direction-badge { padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 800; background: rgba(255,255,255,0.07); color: var(--text2); letter-spacing: .3px; }
+.color-badge { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); box-shadow: 0 0 16px currentColor; transition: background .3s, box-shadow .3s; }
+.pile-row { display: flex; align-items: center; gap: 20px; }
+
+/* Cards */
+.card {
+  width: var(--card-w); height: var(--card-h);
+  border-radius: var(--card-radius); position: relative;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; cursor: pointer;
+  user-select: none; transition: transform .15s, box-shadow .15s;
+  font-weight: 900; border: 3px solid rgba(255,255,255,0.88);
+  overflow: hidden; flex-shrink: 0;
+}
+.card::before { content: ''; position: absolute; inset: 5px; border-radius: 6px; opacity: 0.2; background: radial-gradient(ellipse, #fff 0%, transparent 65%); }
+.card-red    { background: linear-gradient(145deg, #ef5350, #c62828); box-shadow: 0 5px 18px rgba(229,57,53,0.55); }
+.card-green  { background: linear-gradient(145deg, #4caf50, #1b5e20); box-shadow: 0 5px 18px rgba(67,160,71,0.55); }
+.card-blue   { background: linear-gradient(145deg, #2196f3, #0d47a1); box-shadow: 0 5px 18px rgba(30,136,229,0.55); }
+.card-yellow { background: linear-gradient(145deg, #ffee58, #f57f17); box-shadow: 0 5px 18px rgba(253,216,53,0.55); }
+.card-wild   { background: linear-gradient(145deg, #1a1a2e, #2d2d5e); box-shadow: 0 5px 18px rgba(80,80,200,0.5); }
+.card-back   { background: linear-gradient(145deg, #1a1a2e, #3a1c5e); box-shadow: 0 5px 18px rgba(0,0,0,0.5); cursor: pointer; }
+.card-number { font-size: 34px; color: #fff; text-shadow: 2px 2px 6px rgba(0,0,0,0.5); line-height: 1; z-index: 1; }
+.card-number.small { font-size: 22px; }
+.card-tl, .card-br { position: absolute; font-size: 12px; color: #fff; font-weight: 900; line-height: 1; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+.card-tl { top: 5px; right: 7px; }
+.card-br { bottom: 5px; left: 7px; transform: rotate(180deg); }
+.card-symbol { font-size: 20px; z-index: 1; color: #fff; }
+.wild-circles { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; z-index: 1; }
+.wc { width: 22px; height: 22px; border-radius: 50%; }
+.wc-red { background: var(--red); } .wc-green { background: var(--green); }
+.wc-blue { background: var(--blue); } .wc-yellow { background: var(--yellow); }
+
+/* Draw pile */
+.draw-pile { position: relative; cursor: pointer; }
+.draw-pile .card { transition: transform .2s; }
+.draw-pile:hover .card { transform: scale(1.06) translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.draw-pile-count { position: absolute; top: -10px; left: -10px; background: var(--gold); color: #12100a; border-radius: 50%; width: 24px; height: 24px; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+
+/* Player hand */
+.player-area { flex-shrink: 0; padding: 0 0 env(safe-area-inset-bottom); background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%); }
+.player-info-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px; }
+.my-name-row { display: flex; align-items: center; gap: 8px; }
+.my-av { width: 34px; height: 34px; border-radius: 50%; font-size: 15px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.15); }
+.my-av-emoji { font-size: 20px; }
+.my-name { font-size: 13px; font-weight: 800; }
+.my-card-count { font-size: 11px; color: var(--text2); }
+.uno-btn {
+  padding: 8px 20px; border-radius: 20px; border: none; cursor: pointer;
+  font-size: 13px; font-weight: 900; letter-spacing: 2px;
+  background: linear-gradient(135deg, #ef5350, #b71c1c); color: #fff;
+  box-shadow: 0 4px 16px rgba(229,57,53,0.5); transition: all .15s; display: none;
+}
+.uno-btn.visible { display: block; animation: unoPop .3s ease; }
+@keyframes unoPop { from { transform: scale(.4); opacity:0; } to { transform: scale(1); opacity:1; } }
+.uno-btn:active { transform: scale(.94); }
+.hand-scroll { overflow-x: auto; overflow-y: hidden; padding: 8px 16px 16px; display: flex; align-items: flex-end; scrollbar-width: none; }
+.hand-scroll::-webkit-scrollbar { display: none; }
+.hand-cards { display: flex; align-items: flex-end; min-width: max-content; }
+.hand-card { --card-w: 65px; --card-h: 97px; margin: 0 -8px; transition: transform .2s var(--trans), margin .2s; position: relative; }
+.hand-card:hover, .hand-card:focus { transform: translateY(-20px) scale(1.06); z-index: 10; margin: 0 3px; outline: none; }
+.hand-card.playable { cursor: pointer; }
+/* Remove blue selection ring — use gold glow instead */
+.hand-card.playable::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 12px;
+  border: 2px solid rgba(240,180,41,0.7); pointer-events: none;
+  animation: playableGlow 1.5s ease-in-out infinite;
+}
+@keyframes playableGlow {
+  0%,100% { border-color: rgba(240,180,41,0.4); box-shadow: 0 0 8px rgba(240,180,41,0.2); }
+  50%      { border-color: rgba(240,180,41,1);   box-shadow: 0 0 18px rgba(240,180,41,0.55); }
+}
+.hand-card.not-playable { cursor: not-allowed; }
+.hand-card.not-playable .card { filter: brightness(0.45) saturate(0.4); }
+.hand-card.selected { transform: translateY(-30px) scale(1.08); z-index: 10; margin: 0 3px; }
+
+/* Turn banner / timer */
+.game-header { position: absolute; top: 0; left: 0; right: 0; z-index: 15; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 100%); }
+.game-header-left { display: flex; gap: 8px; }
+.game-icon-btn { width: 34px; height: 34px; border-radius: 9px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; color: var(--text2); transition: all .2s; }
+.game-icon-btn:hover { color: var(--text); }
+.turn-banner { background: rgba(0,0,0,0.65); border: 1px solid rgba(240,180,41,0.4); border-radius: 20px; padding: 5px 18px; font-size: 12px; font-weight: 800; color: var(--gold); white-space: nowrap; backdrop-filter: blur(6px); pointer-events: none; z-index: 20; letter-spacing: .3px; }
+.timer-bar-wrap { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.08); }
+.timer-bar { height: 100%; background: var(--gold); transition: width 1s linear; border-radius: 0 2px 2px 0; }
+
+/* Draw decision */
+.draw-decision-bar { position: absolute; bottom: 200px; left: 50%; transform: translateX(-50%); background: rgba(8,18,28,0.94); border: 1px solid rgba(240,180,41,0.4); border-radius: 18px; padding: 14px 20px; z-index: 30; display: none; flex-direction: column; align-items: center; gap: 10px; backdrop-filter: blur(10px); min-width: 255px; }
+.draw-decision-bar.visible { display: flex; animation: slideUp .25s ease; }
+@keyframes slideUp { from { transform: translateX(-50%) translateY(20px); opacity:0; } to { transform: translateX(-50%) translateY(0); opacity:1; } }
+.ddb-text { font-size: 13px; font-weight: 700; text-align: center; }
+.ddb-btns { display: flex; gap: 8px; width: 100%; }
+.ddb-btns .btn { flex: 1; padding: 10px; font-size: 13px; width: auto; }
+
+/* Color picker */
+.color-picker-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; z-index: 50; backdrop-filter: blur(8px); }
+.color-picker-overlay.open { display: flex; animation: fadeIn .2s ease; }
+.color-picker-box { background: var(--surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 26px; padding: 28px; text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,0.8); animation: modalIn .22s ease; }
+.color-picker-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 20px; letter-spacing: 1.5px; text-transform: uppercase; }
+.color-picker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.color-pick-btn { width: 80px; height: 80px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.18); cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.color-pick-btn:hover { transform: scale(1.12); border-color: rgba(255,255,255,0.7); box-shadow: 0 0 28px currentColor; }
+.cpb-red    { background: var(--red);    box-shadow: 0 4px 18px rgba(229,57,53,0.4); }
+.cpb-green  { background: var(--green);  box-shadow: 0 4px 18px rgba(67,160,71,0.4); }
+.cpb-blue   { background: var(--blue);   box-shadow: 0 4px 18px rgba(30,136,229,0.4); }
+.cpb-yellow { background: var(--yellow); box-shadow: 0 4px 18px rgba(253,216,53,0.4); }
+
+/* ============================================================
+   CHAT
+   ============================================================ */
+.chat-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; display: none; flex-direction: column; justify-content: flex-end; backdrop-filter: blur(3px); }
+.chat-overlay.open { display: flex; animation: fadeIn .2s ease; }
+.chat-panel { background: var(--surface); border-radius: 24px 24px 0 0; height: 62vh; display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,0.09); border-bottom: none; animation: chatIn .28s var(--trans) both; }
+@keyframes chatIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.chat-header { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.06); background: linear-gradient(to bottom, var(--surface2) 0%, var(--surface) 100%); border-radius: 24px 24px 0 0; }
+.chat-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.chat-title-icon { width: 28px; height: 28px; border-radius: 8px; background: rgba(240,180,41,0.15); border: 1px solid rgba(240,180,41,0.3); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.chat-close { font-size: 20px; cursor: pointer; color: var(--text2); line-height: 1; background: none; border: none; transition: color .2s; }
+.chat-close:hover { color: var(--text); }
+.chat-messages { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.chat-messages::-webkit-scrollbar { width: 3px; }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--surface2); }
+.chat-msg { display: flex; flex-direction: column; max-width: 82%; }
+.chat-msg.me { align-self: flex-end; align-items: flex-end; }
+.chat-msg.other { align-self: flex-start; align-items: flex-start; }
+.msg-meta { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.msg-avatar-svg { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.18); background: var(--surface2); }
+.msg-avatar-svg svg { display: block; width: 100%; height: 100%; }
+.msg-sender { font-size: 12px; color: var(--text); font-weight: 800; letter-spacing: 0.3px; }
+.msg-meta-wrap { display: flex; flex-direction: column; gap: 1px; }
+.msg-me-meta { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; justify-content: flex-end; }
+.msg-me-meta .msg-avatar-svg { border-color: rgba(240,180,41,0.4); }
+.msg-me-meta .msg-sender { color: var(--gold); font-size: 11px; }
+.msg-bubble { padding: 9px 13px; border-radius: 13px; font-size: 13px; max-width: 100%; line-height: 1.4; animation: bubbleIn .2s var(--trans) both; }
+@keyframes bubbleIn { from { opacity:0; transform: scale(.9); } to { opacity:1; transform: scale(1); } }
+.chat-msg.me .msg-bubble { background: var(--gold); color: #12100a; border-radius: 13px 13px 4px 13px; font-weight: 600; }
+.chat-msg.other .msg-bubble { background: var(--bg3); color: var(--text); border-radius: 13px 13px 13px 4px; }
+.chat-system { align-self: center; font-size: 11px; color: var(--text2); font-style: italic; background: rgba(255,255,255,0.04); padding: 3px 10px; border-radius: 20px; }
+.chat-input-row { padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,0.06); display: flex; gap: 8px; align-items: center; }
+.chat-inp { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: var(--bg3); color: var(--text); font-size: 13px; outline: none; transition: border .2s; }
+.chat-inp:focus { border-color: var(--gold); }
+.chat-send { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--gold); color: #12100a; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; transition: all .15s; }
+.chat-send:hover { background: var(--gold2); transform: scale(1.08); }
+
+/* UNO flash */
+.uno-flash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 200; pointer-events: none; }
+.uno-flash-text { font-size: 72px; font-weight: 900; color: var(--red); text-shadow: 0 0 50px rgba(229,57,53,0.9), 4px 4px 0 #000; display: none; }
+.uno-flash-text.show { display: block; animation: unoFlash .65s ease forwards; }
+@keyframes unoFlash { 0% { transform: scale(0) rotate(-20deg); opacity:0; } 50% { transform: scale(1.35) rotate(4deg); opacity:1; } 80% { transform: scale(1) rotate(0); opacity:1; } 100% { transform: scale(1); opacity:0; } }
+
+/* Win screen */
+.win-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; z-index: 150; backdrop-filter: blur(8px); }
+.win-overlay.open { display: flex; animation: fadeIn .25s ease; }
+.win-box { background: var(--surface); border: 1px solid rgba(240,180,41,0.3); border-radius: 28px; padding: 36px 28px; text-align: center; box-shadow: 0 0 80px rgba(240,180,41,0.25); animation: modalIn .35s ease; max-width: 300px; width: 90%; }
+.win-emoji { font-size: 64px; animation: winBounce 1.1s ease infinite; display: block; }
+@keyframes winBounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18) rotate(5deg); } }
+.win-title { font-size: 28px; font-weight: 900; color: var(--gold); margin: 12px 0 4px; }
+.win-sub { font-size: 14px; color: var(--text2); margin-bottom: 20px; }
+.win-stats { display: flex; gap: 16px; justify-content: center; margin-bottom: 24px; }
+.win-stat { text-align: center; }
+.win-stat-val { font-size: 24px; font-weight: 900; color: var(--gold); }
+.win-stat-lbl { font-size: 11px; color: var(--text2); }
+
+/* Notifications */
+.notif-area { position: fixed; top: 54px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; }
+.notif { background: rgba(16,26,42,0.96); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 8px 20px; font-size: 13px; font-weight: 700; backdrop-filter: blur(10px); box-shadow: 0 6px 20px rgba(0,0,0,0.5); white-space: nowrap; animation: notifIn .3s var(--trans); }
+@keyframes notifIn { from { transform: translateY(-10px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+.notif.fade-out { animation: notifOut .4s ease forwards; }
+@keyframes notifOut { to { transform: translateY(-12px); opacity:0; } }
+
+/* Confirm */
+.confirm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 120; backdrop-filter: blur(5px); }
+.confirm-overlay.open { display: flex; animation: fadeIn .15s ease; }
+.confirm-box { background: var(--surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 28px 24px; width: min(300px,90vw); box-shadow: 0 24px 80px rgba(0,0,0,0.7); animation: modalIn .2s ease; text-align: center; }
+.confirm-box h3 { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+.confirm-box p { font-size: 13px; color: var(--text2); margin-bottom: 20px; line-height: 1.5; }
+.confirm-btns { display: flex; gap: 8px; }
+.confirm-btns .btn { flex: 1; padding: 12px; width: auto; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 2px; }
+
+/* ============================================================
+   EXPLICIT HEADING COLORS (prevent browser black defaults)
+   ============================================================ */
+h1, h2, h3, h4, h5, h6 { color: var(--text); }
+.modal h2 { color: var(--text); }
+.confirm-box h3 { color: var(--text); }
+.room-rules-box h4 { color: var(--text); }
+.auth-box h2 { color: var(--text); }
+.win-title { color: var(--gold) !important; }
+.win-sub { color: var(--text2) !important; }
+
+/* ============================================================
+   THEME TOGGLE BUTTON
+   ============================================================ */
+.theme-toggle-btn {
+  width: 36px; height: 36px; border-radius: 10px;
+  border: 1.5px solid rgba(255,255,255,0.12); background: var(--bg3);
+  cursor: pointer; font-size: 17px; display: flex; align-items: center;
+  justify-content: center; transition: all .2s var(--trans);
+  flex-shrink: 0; line-height: 1;
+}
+.theme-toggle-btn:hover { border-color: var(--gold); transform: scale(1.08); }
+:root[data-theme="light"] .theme-toggle-btn { border-color: rgba(0,0,0,0.10); background: var(--bg3); }
+:root[data-theme="light"] .theme-toggle-btn:hover { border-color: var(--gold); }
+
+/* ============================================================
+   USER MENU  —  avatar + hamburger + dropdown
+   ============================================================ */
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.user-menu-wrap { position: relative; }
+
+.user-menu-trigger {
+  display: flex; align-items: center; gap: 9px;
+  cursor: pointer; padding: 3px 11px 3px 3px; border-radius: 50px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  transition: all .25s var(--trans);
+}
+.user-menu-trigger:hover {
+  border-color: rgba(240,180,41,0.5);
+  background: rgba(240,180,41,0.08);
+  box-shadow: 0 4px 20px rgba(240,180,41,0.13);
+}
+.user-menu-wrap.open .user-menu-trigger {
+  border-color: var(--gold);
+  background: rgba(240,180,41,0.1);
+  box-shadow: 0 0 0 2.5px rgba(240,180,41,0.22);
+}
+
+/* Hamburger 3 lines */
+.hamburger-lines {
+  display: flex; flex-direction: column; gap: 5px; width: 18px; flex-shrink: 0;
+}
+.hamburger-lines span {
+  display: block; width: 100%; height: 2.5px; border-radius: 2px;
+  background: var(--gold); transition: all .32s var(--trans); transform-origin: center;
+}
+/* X animation when open */
+.user-menu-wrap.open .hamburger-lines span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.user-menu-wrap.open .hamburger-lines span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.user-menu-wrap.open .hamburger-lines span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* Dropdown panel */
+.user-dropdown {
+  position: absolute; top: calc(100% + 10px); left: 0;
+  min-width: 215px;
+  background: rgba(18,32,52,0.97);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 4px 18px 18px 18px;
+  padding: 6px 6px 8px;
+  box-shadow:
+    0 28px 70px rgba(0,0,0,0.75),
+    inset 0 1px 0 rgba(240,180,41,0.35),
+    0 0 0 1px rgba(240,180,41,0.08);
+  z-index: 80;
+  opacity: 0; transform: translateY(-8px) scale(0.96);
+  pointer-events: none;
+  transition: opacity .22s var(--trans), transform .22s var(--trans);
+  transform-origin: top left;
+}
+.user-menu-wrap.open .user-dropdown {
+  opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+}
+
+/* Dropdown user info row */
+.dropdown-user-info {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px 9px;
+}
+.dropdown-av {
+  width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  border: 2px solid rgba(240,180,41,0.45);
+  box-shadow: 0 0 10px rgba(240,180,41,0.2);
+}
+.dropdown-name { font-size: 13px; font-weight: 800; color: var(--text); }
+.dropdown-wins-text { font-size: 11px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+
+.dropdown-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 3px 8px; }
+
+.dropdown-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 11px 13px; border: none; background: transparent;
+  color: var(--text); font-size: 13px; font-weight: 700; font-family: inherit;
+  border-radius: 12px; cursor: pointer; transition: background .18s; text-align: right;
+}
+.dropdown-item:hover { background: rgba(255,255,255,0.08); }
+.dropdown-item-danger { color: #ef5350; }
+.dropdown-item-danger:hover { background: rgba(229,57,53,0.13); }
+.di-icon { font-size: 15px; line-height: 1; }
+
+/* Light mode overrides */
+:root[data-theme="light"] .user-menu-trigger { background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.1); }
+:root[data-theme="light"] .user-menu-trigger:hover { border-color: var(--gold); background: rgba(240,180,41,0.07); }
+:root[data-theme="light"] .user-menu-wrap.open .user-menu-trigger { border-color: var(--gold); background: rgba(240,180,41,0.07); }
+:root[data-theme="light"] .user-dropdown { background: rgba(255,255,255,0.98); border-color: rgba(0,0,0,0.09); box-shadow: 0 18px 50px rgba(0,0,0,0.18), inset 0 1px 0 rgba(240,180,41,0.4); }
+:root[data-theme="light"] .dropdown-divider { background: rgba(0,0,0,0.07); }
+:root[data-theme="light"] .dropdown-item { color: var(--text); }
+:root[data-theme="light"] .dropdown-item:hover { background: rgba(0,0,0,0.05); }
+
+/* ============================================================
+   PROFILE EDIT MODAL
+   ============================================================ */
+#profileModal .modal {
+  width: min(360px, 95vw);
+  max-height: 88dvh;
+  overflow-y: auto;
+  gap: 14px;
+}
+.profile-av-preview-wrap {
+  display: flex; justify-content: center; margin-bottom: 4px;
+}
+.profile-av-preview {
+  width: 76px; height: 76px; border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--gold); box-shadow: 0 0 22px var(--gold-glow);
+  flex-shrink: 0;
+}
+.profile-section { display: flex; flex-direction: column; gap: 8px; }
+.profile-section-lbl {
+  font-size: 10px; font-weight: 800; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 1.2px;
+}
+.profile-av-grid {
+  display: flex; gap: 10px; justify-content: center;
+  flex-wrap: wrap; padding: 2px 0;
+}
+.profile-divider {
+  height: 1px; background: rgba(255,255,255,0.07);
+  margin: 2px 0;
+}
+:root[data-theme="light"] .profile-divider { background: rgba(0,0,0,0.06); }
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATIONS -->
+<div class="notif-area" id="notifArea"></div>
+
+<!-- UNO FLASH -->
+<div class="uno-flash" id="unoFlash">
+  <div class="uno-flash-text" id="unoFlashText">UNO!</div>
+</div>
+
+<!-- ============ SPLASH / AUTH ============ -->
+<div class="screen active" id="splash">
+  <div class="splash-bg-cards" id="splashBgCards"></div>
+  <div class="splash-content">
+    <div class="splash-logo-box">
+      <div class="uno-card-oval"></div>
+      <span class="uno-card-text">UNO</span>
+      <span class="uno-card-corner tl">U</span>
+      <span class="uno-card-corner br">O</span>
+    </div>
+    <div>
+      <div class="splash-title">UNO Online</div>
+      <div class="splash-subtitle">لعب جماعي ٢–٦ لاعبين</div>
+    </div>
+    <div class="auth-box">
+      <h2>مرحباً 🃏</h2>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="tabLogin"  role="tab" onclick="switchTab('login')">تسجيل الدخول</button>
+        <button class="auth-tab"        id="tabReg"    role="tab" onclick="switchTab('register')">إنشاء حساب</button>
+      </div>
+      <div id="loginForm">
+        <form onsubmit="doLogin(event)" style="display:flex;flex-direction:column;gap:10px">
+          <input class="inp" id="loginUser" placeholder="اسم المستخدم" required autocomplete="username">
+          <input class="inp" type="password" id="loginPass" placeholder="كلمة السر" required autocomplete="current-password">
+          <div class="auth-err" id="loginErr"></div>
+          <button class="btn btn-primary" type="submit">دخول</button>
+        </form>
+      </div>
+      <div id="regForm" style="display:none">
+        <form onsubmit="doRegister(event)" style="display:flex;flex-direction:column;gap:10px">
+          <input class="inp" id="regUser"  placeholder="اسم المستخدم (٣–١٦ حرف)" required>
+          <input class="inp" type="password" id="regPass"  placeholder="كلمة السر (٦+ أحرف)" required>
+          <input class="inp" type="password" id="regPass2" placeholder="تأكيد كلمة السر" required>
+          <div class="select-avatar-row" style="display:flex;flex-direction:column;gap:8px">
+            <label style="font-size:12px;color:var(--text2);font-weight:700">اختار شخصيتك:</label>
+            <div id="avatarPicker" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:4px 0"></div>
+          </div>
+          <div class="auth-err" id="regErr"></div>
+          <button class="btn btn-primary" type="submit">إنشاء حساب</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOME ============ -->
+<div class="screen" id="home">
+  <header class="home-header">
+    <div class="home-logo-row">
+      <div class="home-logo-mini">
+        <div class="mini-oval"></div>
+        <span class="mini-text">UNO</span>
+        <span class="mini-corner tl">U</span>
+        <span class="mini-corner br">O</span>
+      </div>
+      <span class="home-title">UNO Online</span>
+    </div>
+    <div class="header-actions">
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="تغيير المظهر">🌙</button>
+      <div class="user-menu-wrap" id="userMenuWrap">
+        <div class="user-menu-trigger" onclick="toggleUserMenu()">
+          <div class="avatar" id="homeAvatar" style="font-size:20px;border:2px solid rgba(240,180,41,0.55);box-shadow:0 0 10px rgba(240,180,41,0.25)"></div>
+          <div class="hamburger-lines"><span></span><span></span><span></span></div>
+        </div>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-user-info">
+            <div class="dropdown-av" id="dropdownAv"></div>
+            <div>
+              <div class="dropdown-name" id="dropdownName"></div>
+              <div class="dropdown-wins-text" id="dropdownWinsText"></div>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" onclick="closeUserMenu();openProfileModal()">
+            <span class="di-icon">✏️</span>
+            <span>تعديل الحساب</span>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item dropdown-item-danger" onclick="closeUserMenu();doLogout()">
+            <span class="di-icon">🚪</span>
+            <span>خروج</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="home-nav" role="tablist">
+    <button class="nav-btn active" id="navRooms"       onclick="switchHomeTab('rooms',this)"       role="tab">🎮 الغرف</button>
+    <button class="nav-btn"        id="navLeaderboard" onclick="switchHomeTab('leaderboard',this)" role="tab">🏆 الترتيب</button>
+  </nav>
+  <div class="home-body">
+    <div class="tab-panel active" id="panelRooms">
+      <div class="quick-actions">
+        <button class="qa-btn qa-btn-create" onclick="openCreateModal()">
+          <span class="qa-icon">➕</span>
+          <span class="qa-label">إنشاء غرفة</span>
+          <span class="qa-sub">ابدأ لعبة جديدة</span>
+        </button>
+        <button class="qa-btn qa-btn-join" onclick="openJoinModal()">
+          <span class="qa-icon">🔑</span>
+          <span class="qa-label">الدخول بكود</span>
+          <span class="qa-sub">انضم لغرفة خاصة</span>
+        </button>
+      </div>
+      <div>
+        <div class="section-header">
+          <div class="section-header-left">
+            <span class="section-dot"></span>
+            <span class="section-title">الغرف المتاحة</span>
+          </div>
+          <div class="section-line"></div>
+          <span class="section-count" id="roomCount">0</span>
+        </div>
+        <div class="filter-wrap" style="margin:8px 0">
+          <div class="filter-row">
+            <button class="filter-chip active" onclick="filterRooms('all',this)">الكل</button>
+            <button class="filter-chip"        onclick="filterRooms('waiting',this)">تنتظر</button>
+            <button class="filter-chip"        onclick="filterRooms('public',this)">عامة</button>
+            <button class="filter-chip"        onclick="filterRooms('private',this)">خاصة</button>
+          </div>
+          <div class="filter-fade-r"></div>
+          <div class="filter-fade-l"></div>
+        </div>
+        <div class="room-list" id="roomList"></div>
+      </div>
+    </div>
+    <div class="tab-panel" id="panelLeaderboard">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-dot"></span>
+          <span class="section-title">أفضل اللاعبين</span>
+        </div>
+        <div class="section-line"></div>
+      </div>
+      <div class="leaderboard-list" id="leaderboardList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ROOM LOBBY ============ -->
+<div class="screen" id="room">
+  <div class="room-header">
+    <button class="back-btn" aria-label="رجوع" onclick="leaveRoom()">→</button>
+    <div class="room-header-info">
+      <div class="room-header-title" id="roomHeaderTitle">غرفة اللعب</div>
+      <div class="room-header-id" id="roomHeaderId" onclick="copyRoomCode()">اضغط للنسخ</div>
+    </div>
+    <div class="room-header-btns">
+      <button class="icon-btn" aria-label="الشات"    onclick="openChat()">💬</button>
+      <button class="icon-btn" aria-label="نسخ الكود" onclick="copyRoomCode()">📋</button>
+    </div>
+  </div>
+  <div class="room-body">
+    <div class="players-grid" id="playersGrid"></div>
+    <div class="room-rules-box">
+      <h4>⚙️ إعدادات اللعبة</h4>
+      <div class="rule-row"><span>النوع</span>       <span id="ruleType">—</span></div>
+      <div class="rule-row"><span>أقصى لاعبين</span> <span id="ruleMax">—</span></div>
+      <div class="rule-row"><span>وقت الدور</span>   <span id="ruleTimer">—</span></div>
+      <div class="rule-row"><span>تراكم +٢</span>    <span id="ruleStack">—</span></div>
+    </div>
+  </div>
+  <div class="room-footer">
+    <div class="waiting-text" id="waitingText">
+      <span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+      في انتظار اللاعبين
+    </div>
+    <button class="btn btn-primary" id="startBtn" onclick="startGame()" style="display:none">🚀 ابدأ اللعبة</button>
+  </div>
+</div>
+
+<!-- ============ GAME ============ -->
+<div class="screen" id="game">
+  <div class="game-table">
+    <div class="game-header">
+      <div class="game-header-left">
+        <button class="game-icon-btn" aria-label="خروج" onclick="confirmLeaveGame()">⬅</button>
+        <button class="game-icon-btn" aria-label="شات"  onclick="openChat()">💬</button>
+      </div>
+      <div class="turn-banner" id="turnBanner">دورك!</div>
+      <div style="position:relative;width:38px">
+        <div class="timer-bar-wrap" style="position:static;height:3px;border-radius:2px">
+          <div class="timer-bar" id="timerBar" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="opponents-row" id="opponentsRow"></div>
+
+    <div class="table-center" id="tableCenter">
+      <div class="table-info-row">
+        <div class="direction-badge" id="directionBadge">↻ عكس عقارب</div>
+        <div class="color-badge" id="colorBadge" style="background:var(--red);color:var(--red)"></div>
+      </div>
+      <div class="pile-row">
+        <div class="draw-pile" onclick="drawCard()" id="drawPile">
+          <div class="card card-back" style="--card-w:72px;--card-h:108px">
+            <div class="wild-circles"><div class="wc wc-red"></div><div class="wc wc-green"></div><div class="wc wc-blue"></div><div class="wc wc-yellow"></div></div>
+          </div>
+          <div class="draw-pile-count" id="drawPileCount">—</div>
+        </div>
+        <div class="discard-pile" id="discardPile"></div>
+      </div>
+    </div>
+
+    <div class="draw-decision-bar" id="drawDecision">
+      <div class="ddb-text" id="drawDecisionText">سحبت بطاقة. هل تلعبها؟</div>
+      <div class="ddb-btns">
+        <button class="btn btn-primary" onclick="playDrawnCard()">العب البطاقة</button>
+        <button class="btn btn-outline" onclick="keepDrawnCard()">احتفظ بها</button>
+      </div>
+    </div>
+
+    <div class="player-area">
+      <div class="player-info-row">
+        <div class="my-name-row">
+          <div class="my-av" id="myAv"></div>
+          <div>
+            <div class="my-name" id="myName"></div>
+            <div class="my-card-count" id="myCardCount"></div>
+          </div>
+        </div>
+        <button class="uno-btn" id="unoBtn" onclick="shoutUno()">UNO!</button>
+      </div>
+      <div class="hand-scroll"><div class="hand-cards" id="handCards"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay" id="createModal">
+  <div class="modal" role="dialog" aria-label="إنشاء غرفة">
+    <h2>إنشاء غرفة 🎮</h2>
+    <div class="room-type-row">
+      <div class="type-opt selected" onclick="selectType(this,'public')"><span class="to-icon">🌍</span>عامة</div>
+      <div class="type-opt"          onclick="selectType(this,'private')"><span class="to-icon">🔒</span>خاصة</div>
+    </div>
+    <div class="player-count-row">
+      <span class="pc-label">عدد اللاعبين</span>
+      <div class="pc-btns">
+        <button class="pc-btn" onclick="changeMax(-1)" aria-label="أقل">−</button>
+        <span class="pc-val" id="maxPlayersVal">4</span>
+        <button class="pc-btn" onclick="changeMax(1)"  aria-label="أكثر">+</button>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="createRoom()">إنشاء الغرفة</button>
+    <button class="btn btn-outline" onclick="closeModal('createModal')">إلغاء</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="joinModal">
+  <div class="modal" role="dialog" aria-label="الدخول بكود">
+    <h2>الدخول بكود 🔑</h2>
+    <input class="inp" id="joinCode" placeholder="أدخل كود الغرفة" maxlength="6" style="text-align:center;font-size:20px;letter-spacing:4px;text-transform:uppercase">
+    <div class="auth-err" id="joinErr"></div>
+    <button class="btn btn-primary" onclick="joinByCode()">دخول</button>
+    <button class="btn btn-outline" onclick="closeModal('joinModal')">إلغاء</button>
+  </div>
+</div>
+
+<div class="color-picker-overlay" id="colorPicker">
+  <div class="color-picker-box" role="dialog" aria-label="اختر لون">
+    <h3>اختر اللون 🎨</h3>
+    <div class="color-picker-grid">
+      <button class="color-pick-btn cpb-red"    aria-label="أحمر" onclick="pickColor('red')">🔴</button>
+      <button class="color-pick-btn cpb-green"  aria-label="أخضر" onclick="pickColor('green')">🟢</button>
+      <button class="color-pick-btn cpb-blue"   aria-label="أزرق" onclick="pickColor('blue')">🔵</button>
+      <button class="color-pick-btn cpb-yellow" aria-label="أصفر" onclick="pickColor('yellow')">🟡</button>
+    </div>
+  </div>
+</div>
+
+<div class="chat-overlay" id="chatOverlay">
+  <div class="chat-panel" role="dialog" aria-label="الشات">
+    <div class="chat-header">
+      <div class="chat-title">
+        <div class="chat-title-icon">💬</div>
+        الشات
+      </div>
+      <button class="chat-close" aria-label="إغلاق" onclick="closeChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-row">
+      <input class="chat-inp" id="chatInp" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="chat-send" aria-label="إرسال" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+</div>
+
+<div class="win-overlay" id="winOverlay">
+  <div class="win-box">
+    <span class="win-emoji" id="winEmoji">🏆</span>
+    <div class="win-title" id="winTitle">فزت!</div>
+    <div class="win-sub" id="winSub">أحسنت!</div>
+    <div class="win-stats">
+      <div class="win-stat"><div class="win-stat-val" id="winCards">0</div><div class="win-stat-lbl">بطاقات لعبت</div></div>
+      <div class="win-stat"><div class="win-stat-val" id="winTime">0ث</div><div class="win-stat-lbl">وقت اللعبة</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="backToLobby()" style="margin-bottom:8px">العودة للردهة</button>
+    <button class="btn btn-outline" onclick="closeWin()">مشاهدة اللعبة</button>
+  </div>
+</div>
+
+<!-- ============ PROFILE EDIT MODAL ============ -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal" role="dialog" aria-label="تعديل الحساب">
+    <h2 style="text-align:center">✏️ تعديل الحساب</h2>
+
+    <!-- Avatar Preview -->
+    <div class="profile-av-preview-wrap">
+      <div class="profile-av-preview" id="profileAvatarPreview"></div>
+    </div>
+
+    <!-- Avatar Picker -->
+    <div class="profile-section">
+      <div class="profile-section-lbl">اختار شخصيتك</div>
+      <div class="profile-av-grid" id="profileAvatarPicker"></div>
+    </div>
+
+    <div class="profile-divider"></div>
+
+    <!-- Username -->
+    <div class="profile-section">
+      <div class="profile-section-lbl">اسم المستخدم</div>
+      <input class="inp" id="editNameInput" placeholder="اسم المستخدم (٣–١٦ حرف)">
+    </div>
+
+    <div class="profile-divider"></div>
+
+    <!-- Password Change -->
+    <div class="profile-section">
+      <div class="profile-section-lbl">تغيير كلمة السر (اختياري)</div>
+      <input class="inp" type="password" id="editCurrPass" placeholder="كلمة السر الحالية">
+      <input class="inp" type="password" id="editNewPass"  placeholder="كلمة السر الجديدة (٦+ أحرف)">
+      <input class="inp" type="password" id="editNewPass2" placeholder="تأكيد كلمة السر الجديدة">
+    </div>
+
+    <div class="auth-err" id="profileEditErr"></div>
+    <button class="btn btn-primary" onclick="saveProfile()">💾 حفظ التعديلات</button>
+    <button class="btn btn-outline" onclick="closeModal('profileModal')">إلغاء</button>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <h3 id="confirmTitle">تأكيد</h3>
+    <p id="confirmMsg">هل أنت متأكد؟</p>
+    <div class="confirm-btns">
+      <button class="btn btn-danger"  id="confirmYes">نعم</button>
+      <button class="btn btn-outline" onclick="closeConfirm()">لا</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  SVG CHARACTER AVATARS (4 males)
+// ============================================================
+const SVG_AVATARS = {
+  curly: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%">
+    <rect width="60" height="60" fill="#1565c0"/>
+    <path d="M8,60 Q14,47 30,44 Q46,47 52,60Z" fill="#0d47a1"/>
+    <rect x="23" y="37" width="14" height="9" rx="3" fill="#c68642"/>
+    <ellipse cx="30" cy="27" rx="16" ry="17" fill="#c68642"/>
+    <circle cx="13" cy="22" r="9" fill="#2d1a0e"/>
+    <circle cx="21" cy="13" r="10" fill="#2d1a0e"/>
+    <circle cx="30" cy="10" r="10" fill="#2d1a0e"/>
+    <circle cx="39" cy="13" r="10" fill="#2d1a0e"/>
+    <circle cx="47" cy="22" r="9" fill="#2d1a0e"/>
+    <ellipse cx="30" cy="23" rx="13" ry="4" fill="#1e0e04" opacity="0.5"/>
+    <circle cx="23" cy="27" r="3" fill="white"/>
+    <circle cx="37" cy="27" r="3" fill="white"/>
+    <circle cx="23.6" cy="27.5" r="1.5" fill="#1a1a1a"/>
+    <circle cx="37.6" cy="27.5" r="1.5" fill="#1a1a1a"/>
+    <circle cx="23.2" cy="26.8" r="0.6" fill="white"/>
+    <circle cx="37.2" cy="26.8" r="0.6" fill="white"/>
+    <ellipse cx="30" cy="32" rx="2" ry="1.2" fill="#9a5515" opacity="0.5"/>
+    <path d="M24 36 Q30 41 36 36" stroke="#855010" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>`,
+
+  short: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%">
+    <rect width="60" height="60" fill="#2e7d32"/>
+    <path d="M8,60 Q14,47 30,44 Q46,47 52,60Z" fill="#1b5e20"/>
+    <rect x="22" y="52" width="16" height="8" rx="3" fill="#1a5c1e" opacity="0.6"/>
+    <rect x="24" y="38" width="12" height="8" rx="3" fill="#fddbb4"/>
+    <ellipse cx="30" cy="27" rx="16" ry="17" fill="#fddbb4"/>
+    <ellipse cx="30" cy="13" rx="16" ry="9" fill="#6d4c1e"/>
+    <rect x="14" y="13" width="5" height="13" rx="2.5" fill="#6d4c1e"/>
+    <rect x="41" y="13" width="5" height="13" rx="2.5" fill="#6d4c1e"/>
+    <ellipse cx="30" cy="20" rx="13" ry="4" fill="#5a3a14"/>
+    <circle cx="23" cy="27" r="3" fill="white"/>
+    <circle cx="37" cy="27" r="3" fill="white"/>
+    <circle cx="23.6" cy="27.5" r="1.5" fill="#1a1a1a"/>
+    <circle cx="37.6" cy="27.5" r="1.5" fill="#1a1a1a"/>
+    <circle cx="23.2" cy="26.8" r="0.6" fill="white"/>
+    <circle cx="37.2" cy="26.8" r="0.6" fill="white"/>
+    <ellipse cx="30" cy="32" rx="2" ry="1.2" fill="#c09060" opacity="0.5"/>
+    <path d="M24 35 Q30 40 36 35" stroke="#c09060" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>`,
+
+  beard: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%">
+    <rect width="60" height="60" fill="#1a1a2a"/>
+    <path d="M8,60 Q14,46 30,42 Q46,46 52,60Z" fill="#111118"/>
+    <path d="M23,42 L30,47 L37,42" fill="white" opacity="0.12"/>
+    <rect x="24" y="38" width="12" height="7" rx="3" fill="#8d5524"/>
+    <ellipse cx="30" cy="27" rx="16" ry="17" fill="#8d5524"/>
+    <ellipse cx="30" cy="13" rx="15" ry="9" fill="#181818"/>
+    <rect x="14" y="13" width="5" height="13" rx="2.5" fill="#181818"/>
+    <rect x="41" y="13" width="5" height="13" rx="2.5" fill="#181818"/>
+    <ellipse cx="30" cy="21" rx="13" ry="4" fill="#0d0d0d" opacity="0.5"/>
+    <circle cx="23" cy="26" r="3" fill="white"/>
+    <circle cx="37" cy="26" r="3" fill="white"/>
+    <circle cx="23.6" cy="26.5" r="1.5" fill="#111"/>
+    <circle cx="37.6" cy="26.5" r="1.5" fill="#111"/>
+    <circle cx="23.2" cy="25.8" r="0.6" fill="white"/>
+    <circle cx="37.2" cy="25.8" r="0.6" fill="white"/>
+    <ellipse cx="30" cy="36" rx="10.5" ry="6" fill="#3a2212"/>
+    <path d="M22 32 Q26.5 35 30 32 Q33.5 35 38 32" fill="#251408" opacity="0.8"/>
+    <ellipse cx="30" cy="31" rx="5" ry="2.5" fill="#2a1808" opacity="0.6"/>
+    <path d="M25 37 Q30 42 35 37" stroke="#5a3010" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>`,
+
+  blonde: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%">
+    <rect width="60" height="60" fill="#c62828"/>
+    <path d="M8,60 Q14,47 30,44 Q46,47 52,60Z" fill="#b71c1c"/>
+    <rect x="24" y="38" width="12" height="8" rx="3" fill="#fddbb4"/>
+    <ellipse cx="30" cy="27" rx="16" ry="17" fill="#fddbb4"/>
+    <ellipse cx="30" cy="11" rx="18" ry="10" fill="#f0c020"/>
+    <polygon points="22,11 17,1 26,9" fill="#f0c020"/>
+    <polygon points="30,9 28.5,1 31.5,1 33,9" fill="#e8b810"/>
+    <polygon points="38,11 43,1 34,9" fill="#f0c020"/>
+    <rect x="12" y="11" width="5" height="16" rx="2.5" fill="#e8b810"/>
+    <rect x="43" y="11" width="5" height="16" rx="2.5" fill="#e8b810"/>
+    <ellipse cx="30" cy="20" rx="14" ry="4" fill="#d4a808" opacity="0.5"/>
+    <circle cx="23" cy="26" r="3" fill="white"/>
+    <circle cx="37" cy="26" r="3" fill="white"/>
+    <circle cx="23.6" cy="26.5" r="1.5" fill="#1a1a1a"/>
+    <circle cx="37.6" cy="26.5" r="1.5" fill="#1a1a1a"/>
+    <circle cx="23.2" cy="25.8" r="0.6" fill="white"/>
+    <circle cx="37.2" cy="25.8" r="0.6" fill="white"/>
+    <ellipse cx="30" cy="31" rx="2" ry="1.2" fill="#c09060" opacity="0.4"/>
+    <path d="M24 34 Q30 39 36 34" stroke="#c09060" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>`,
+};
+
+const CHAR_AVATARS = [
+  { id: 'curly',  label: 'مجعد',   color: '#1565c0' },
+  { id: 'short',  label: 'هودي',   color: '#2e7d32' },
+  { id: 'beard',  label: 'ذقن',    color: '#1a1a2a' },
+  { id: 'blonde', label: 'أشقر',   color: '#c62828' },
+];
+
+function getAvatarSVG(avatarId) {
+  return SVG_AVATARS[avatarId] || SVG_AVATARS['curly'];
+}
+
+// Render avatar into any element (makes it a circle with SVG inside)
+function setAvatarEl(el, avatarId, size) {
+  if (size) { el.style.width = size+'px'; el.style.height = size+'px'; }
+  el.style.borderRadius = '50%';
+  el.style.overflow = 'hidden';
+  el.style.background = 'transparent';
+  el.style.border = 'none';
+  el.style.padding = '0';
+  el.style.flexShrink = '0';
+  el.innerHTML = getAvatarSVG(avatarId);
+}
+
+function buildAvatarPicker() {
+  const el = document.getElementById('avatarPicker');
+  if (!el) return;
+  el.innerHTML = CHAR_AVATARS.map((a, i) => `
+    <button type="button" onclick="pickAvatar(this,'${a.id}')"
+      style="width:52px;height:52px;border-radius:50%;padding:0;overflow:hidden;cursor:pointer;transition:all .2s;border:3px solid ${i===0?'var(--gold)':'rgba(255,255,255,0.1)'};box-shadow:${i===0?'0 0 0 2px rgba(240,180,41,0.35)':'none'};background:transparent;"
+      data-av="${a.id}" title="${a.label}">${SVG_AVATARS[a.id]}</button>
+  `).join('');
+}
+
+function pickAvatar(btn, av) {
+  document.querySelectorAll('#avatarPicker button').forEach(b => {
+    b.style.border = '3px solid rgba(255,255,255,0.1)';
+    b.style.boxShadow = 'none';
+  });
+  btn.style.border = '3px solid var(--gold)';
+  btn.style.boxShadow = '0 0 0 2px rgba(240,180,41,0.35)';
+  window._chosenAvatar = av;
+}
+window._chosenAvatar = CHAR_AVATARS[0].id;
+
+// ============================================================
+//  STORAGE (localStorage as simulated backend)
+// ============================================================
+const DB = {
+  _get(k)    { try { return JSON.parse(localStorage.getItem('uno2_'+k)) } catch { return null } },
+  _set(k,v)  { localStorage.setItem('uno2_'+k, JSON.stringify(v)) },
+  users()    { return this._get('users') || {} },
+  saveUsers(u){ this._set('users',u) },
+  rooms()    { return this._get('rooms') || {} },
+  saveRooms(r){ this._set('rooms',r) },
+  session()  { return this._get('session') },
+  saveSession(s){ this._set('session',s) },
+  clearSession(){ localStorage.removeItem('uno2_session') },
+};
+
+// ============================================================
+//  STATE
+// ============================================================
+let currentUser  = null;
+let currentRoom  = null;
+let gameState    = null;
+let selectedCard = null;
+let drawnCard    = null;
+let pendingColor = null;
+let timerInterval= null;
+let gameStartTime= null;
+let roomFilter   = 'all';
+
+const COLORS = { red:'#e53935', green:'#43a047', blue:'#1e88e5', yellow:'#fdd835' };
+const AVATAR_COLORS = ['#e53935','#43a047','#1e88e5','#f0b429','#9c27b0','#ff5722'];
+
+function hashColor(name) { let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))%6; return AVATAR_COLORS[h]; }
+function initial(name) { return (name||'?')[0].toUpperCase(); }
+
+// ============================================================
+//  SCREEN ROUTING  (with transition animation)
+// ============================================================
+function showScreen(id) {
+  const prev = document.querySelector('.screen.active');
+  const next = document.getElementById(id);
+  if (prev === next) return;
+  if (prev) {
+    prev.classList.add('slide-out');
+    setTimeout(() => { prev.classList.remove('active','slide-out'); }, 300);
+  }
+  next.classList.add('active');
+}
+
+// ============================================================
+//  AUTH
+// ============================================================
+function switchTab(t) {
+  document.getElementById('tabLogin').classList.toggle('active', t==='login');
+  document.getElementById('tabReg').classList.toggle('active', t==='register');
+  document.getElementById('loginForm').style.display = t==='login' ? '' : 'none';
+  document.getElementById('regForm').style.display = t==='register' ? '' : 'none';
+  if (t==='register') buildAvatarPicker();
+}
+
+function doLogin(e) {
+  e.preventDefault();
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const users = DB.users();
+  if (!users[user] || users[user].pass !== btoa(pass)) {
+    document.getElementById('loginErr').textContent = 'اسم المستخدم أو كلمة السر غلط';
+    return;
+  }
+  currentUser = { name: user, ...users[user] };
+  DB.saveSession({ name: user });
+  enterHome();
+}
+
+function doRegister(e) {
+  e.preventDefault();
+  const user  = document.getElementById('regUser').value.trim();
+  const pass  = document.getElementById('regPass').value;
+  const pass2 = document.getElementById('regPass2').value;
+  const err   = document.getElementById('regErr');
+  if (user.length < 3 || user.length > 16) { err.textContent = 'الاسم بين ٣–١٦ حرف'; return; }
+  if (pass.length < 6) { err.textContent = 'كلمة السر ٦ أحرف على الأقل'; return; }
+  if (pass !== pass2)  { err.textContent = 'كلمات السر مش متطابقة'; return; }
+  const users = DB.users();
+  if (users[user]) { err.textContent = 'الاسم ده موجود بالفعل'; return; }
+  const avatar = window._chosenAvatar || CHAR_AVATARS[Math.floor(Math.random()*CHAR_AVATARS.length)].id;
+  users[user] = { pass: btoa(pass), wins: 0, games: 0, color: hashColor(user), avatar };
+  DB.saveUsers(users);
+  currentUser = { name: user, ...users[user] };
+  DB.saveSession({ name: user });
+  notify('تم إنشاء الحساب! 🎉');
+  enterHome();
+}
+
+function doLogout() {
+  if (currentRoom) leaveRoom(true);
+  DB.clearSession();
+  currentUser = null;
+  showScreen('splash');
+}
+
+function autoLogin() {
+  const s = DB.session();
+  if (!s) return;
+  const users = DB.users();
+  if (!users[s.name]) { DB.clearSession(); return; }
+  currentUser = { name: s.name, ...users[s.name] };
+  enterHome();
+}
+
+// ============================================================
+//  HOME
+// ============================================================
+function enterHome() {
+  showScreen('home');
+  const users = DB.users();
+  const u = users[currentUser.name] || {};
+  // sync latest data
+  currentUser = { name: currentUser.name, ...u };
+
+  // Populate dropdown header
+  document.getElementById('dropdownName').textContent = currentUser.name;
+  document.getElementById('dropdownWinsText').textContent = `🏆 ${u.wins||0} انتصار`;
+
+  const av     = document.getElementById('homeAvatar');
+  const dropAv = document.getElementById('dropdownAv');
+  if (currentUser.avatar && SVG_AVATARS[currentUser.avatar]) {
+    setAvatarEl(av, currentUser.avatar, 36);
+    if (dropAv) setAvatarEl(dropAv, currentUser.avatar, 38);
+  } else {
+    av.textContent = initial(currentUser.name);
+    av.style.background = currentUser.color || hashColor(currentUser.name);
+    av.style.borderRadius = '50%';
+    if (dropAv) {
+      dropAv.textContent = initial(currentUser.name);
+      dropAv.style.background = currentUser.color || hashColor(currentUser.name);
+      dropAv.style.display = 'flex'; dropAv.style.alignItems = 'center';
+      dropAv.style.justifyContent = 'center';
+      dropAv.style.fontWeight = '800'; dropAv.style.fontSize = '16px'; dropAv.style.color = '#fff';
+    }
+  }
+
+  renderRooms();
+  renderLeaderboard();
+}
+
+function switchHomeTab(tab, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (tab === 'leaderboard') renderLeaderboard();
+}
+
+function filterRooms(f, el) {
+  roomFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderRooms();
+}
+
+function renderRooms() {
+  const rooms = DB.rooms();
+  let list = Object.values(rooms);
+  if (roomFilter === 'waiting') list = list.filter(r => r.status === 'waiting');
+  if (roomFilter === 'public')  list = list.filter(r => r.type === 'public');
+  if (roomFilter === 'private') list = list.filter(r => r.type === 'private');
+  document.getElementById('roomCount').textContent = list.length;
+  const el = document.getElementById('roomList');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🎴</div><p>لا توجد غرف متاحة حالياً</p></div>';
+    return;
+  }
+  el.innerHTML = list.map((r,i) => {
+    const hostData = DB.users()[r.host] || {};
+    const hostAv = (hostData.avatar && SVG_AVATARS[hostData.avatar])
+      ? `<div class="room-host-av" style="background:transparent;padding:0;overflow:hidden">${SVG_AVATARS[hostData.avatar]}</div>`
+      : `<div class="room-host-av" style="background:${hashColor(r.host)}">${initial(r.host)}</div>`;
+    return `<div class="room-card" onclick="joinRoom('${r.id}')" style="animation-delay:${i*0.05}s">
+      ${hostAv}
+      <div class="room-info">
+        <div class="room-host-name">${esc(r.host)}</div>
+        <div class="room-id">كود: ${r.id}</div>
+      </div>
+      <div class="room-right">
+        <div class="room-players">${r.players.length}/${r.maxPlayers}</div>
+        <div class="room-status-chip ${r.status==='waiting'?'chip-waiting':r.status==='ingame'?'chip-ingame':'chip-private'}">
+          ${r.status==='waiting'?'تنتظر':r.status==='ingame'?'تلعب':'خاصة'}
+          ${r.type==='private'?'🔒':''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderLeaderboard() {
+  const users = DB.users();
+  const sorted = Object.entries(users).sort((a,b) => (b[1].wins||0)-(a[1].wins||0)).slice(0,10);
+  const medals = ['🥇','🥈','🥉'];
+  const rankColors = ['#FFD700','#C0C0C0','#CD7F32'];
+
+  if (!sorted.length) {
+    document.getElementById('leaderboardList').innerHTML =
+      '<div class="empty-state"><div class="es-icon">🏆</div><p>لا يوجد لاعبين بعد</p></div>';
+    return;
+  }
+
+  // بودييوم — أول 3
+  const top3 = sorted.slice(0, 3);
+  // رتّبهم: 2 - 1 - 3 (شكل بودييوم)
+  const podiumOrder = [top3[1], top3[0], top3[2]].filter(Boolean);
+  const podiumRanks = top3[1] ? [2,1,3] : [1,3];
+
+  const podiumHtml = `<div class="lb-podium">` + podiumOrder.map((entry, idx) => {
+    if (!entry) return '<div></div>';
+    const [name, u] = entry;
+    const origRank = podiumRanks[idx];
+    const avHtml = (u.avatar && SVG_AVATARS[u.avatar])
+      ? `<div class="lb-podium-av" style="background:transparent;padding:0">${SVG_AVATARS[u.avatar]}</div>`
+      : `<div class="lb-podium-av" style="background:${hashColor(name)}">${initial(name)}</div>`;
+    return `<div class="lb-podium-card rank-${origRank}">
+      <div class="lb-podium-medal">${medals[origRank-1]}</div>
+      ${avHtml}
+      <div class="lb-podium-name">${esc(name)}</div>
+      <div class="lb-podium-wins">${u.wins||0}</div>
+      <div class="lb-podium-wins-lbl">انتصار</div>
+      <div class="lb-podium-bar"></div>
+    </div>`;
+  }).join('') + `</div>`;
+
+  // بقية الترتيب من 4 فأكثر
+  const rest = sorted.slice(3);
+  let restHtml = '';
+  if (rest.length) {
+    restHtml = `<div class="lb-list-wrap">
+      <div class="lb-rest-header">
+        <span>#</span><span>اللاعب</span><span>انتصارات</span>
+      </div>` +
+      rest.map(([name,u],i) => {
+        const rank = i + 4;
+        const isMe = name === currentUser?.name;
+        const avHtml = (u.avatar && SVG_AVATARS[u.avatar])
+          ? `<div class="lb-av-wrap" style="background:transparent;padding:0">${SVG_AVATARS[u.avatar]}</div>`
+          : `<div class="lb-av-wrap" style="background:${hashColor(name)}">${initial(name)}</div>`;
+        return `<div class="lb-card lb-rank-${rank}${isMe?' lb-me':''}" style="animation-delay:${(i+3)*0.05}s">
+          <div class="lb-rank" style="color:var(--text2)">${rank}</div>
+          ${avHtml}
+          <div class="lb-info">
+            <div class="lb-name">${esc(name)}${isMe?' <span style="font-size:9px;color:var(--gold)">أنت</span>':''}</div>
+            <div class="lb-stats">${u.games||0} لعبة</div>
+          </div>
+          <div class="lb-wins-wrap">
+            <div class="lb-wins">${u.wins||0}</div>
+            <div class="lb-wins-label">انتصار</div>
+          </div>
+        </div>`;
+      }).join('') +
+    `</div>`;
+  }
+
+  document.getElementById('leaderboardList').innerHTML = podiumHtml + restHtml;
+}
+
+// ============================================================
+//  CREATE / JOIN ROOM
+// ============================================================
+let createType = 'public';
+let createMax  = 4;
+
+function openCreateModal() {
+  createType = 'public'; createMax = 4;
+  document.getElementById('maxPlayersVal').textContent = 4;
+  document.querySelectorAll('.type-opt').forEach(o => o.classList.remove('selected'));
+  document.querySelector('.type-opt').classList.add('selected');
+  openModal('createModal');
+}
+function selectType(el, t) {
+  createType = t;
+  document.querySelectorAll('.type-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function changeMax(d) {
+  createMax = Math.min(6, Math.max(2, createMax + d));
+  document.getElementById('maxPlayersVal').textContent = createMax;
+}
+function genCode() { return Math.random().toString(36).substr(2,6).toUpperCase(); }
+
+function createRoom() {
+  const rooms = DB.rooms();
+  const id = genCode();
+  rooms[id] = {
+    id, host: currentUser.name, type: createType,
+    maxPlayers: createMax, status: 'waiting',
+    players: [{ name: currentUser.name, color: currentUser.color||hashColor(currentUser.name), avatar: currentUser.avatar||'' }],
+    chat: [], created: Date.now(),
+    settings: { timer: 30, stackDraw: true }
+  };
+  DB.saveRooms(rooms);
+  currentRoom = id;
+  closeModal('createModal');
+  enterRoom();
+}
+
+function openJoinModal() {
+  document.getElementById('joinCode').value = '';
+  document.getElementById('joinErr').textContent = '';
+  openModal('joinModal');
+}
+function joinByCode() {
+  const code = document.getElementById('joinCode').value.trim().toUpperCase();
+  joinRoom(code);
+}
+
+function joinRoom(id) {
+  const rooms = DB.rooms();
+  const r = rooms[id];
+  if (!r) { showErr('joinErr','الغرفة مش موجودة'); return; }
+  if (r.status === 'ingame') { notify('اللعبة بدأت بالفعل! 😅'); return; }
+  if (r.players.length >= r.maxPlayers) { notify('الغرفة ممتلئة! 😔'); return; }
+  if (!r.players.find(p => p.name === currentUser.name)) {
+    r.players.push({ name: currentUser.name, color: currentUser.color||hashColor(currentUser.name), avatar: currentUser.avatar||'' });
+    rooms[id] = r;
+    DB.saveRooms(rooms);
+  }
+  currentRoom = id;
+  closeModal('joinModal');
+  enterRoom();
+}
+
+// ============================================================
+//  ROOM LOBBY
+// ============================================================
+function enterRoom() { showScreen('room'); renderRoom(); startRoomPolling(); }
+
+let roomPollTimer = null;
+function startRoomPolling() {
+  clearInterval(roomPollTimer);
+  roomPollTimer = setInterval(() => {
+    renderRoom();
+    const rooms = DB.rooms();
+    const r = rooms[currentRoom];
+    if (!r) { notify('تم حذف الغرفة'); backToHome(); return; }
+    // Check if host kicked us
+    if (!r.players.find(p => p.name === currentUser.name)) {
+      clearInterval(roomPollTimer);
+      notify('تم طردك من الغرفة 😔');
+      currentRoom = null;
+      backToHome(); return;
+    }
+    if (r.status === 'ingame' && !gameState) {
+      gameState = r.game;
+      clearInterval(roomPollTimer);
+      enterGame();
+    }
+  }, 1500);
+}
+
+function renderRoom() {
+  const rooms = DB.rooms();
+  const r = rooms[currentRoom];
+  if (!r) return;
+  document.getElementById('roomHeaderTitle').textContent = `غرفة ${r.host}`;
+  document.getElementById('roomHeaderId').textContent    = `كود: ${r.id} — اضغط للنسخ`;
+  document.getElementById('ruleType').textContent        = r.type==='public'?'🌍 عامة':'🔒 خاصة';
+  document.getElementById('ruleMax').textContent         = r.maxPlayers + ' لاعبين';
+  document.getElementById('ruleTimer').textContent       = (r.settings?.timer||30) + ' ثانية';
+  document.getElementById('ruleStack').textContent       = r.settings?.stackDraw ? '✅ مفعّل' : '❌ مغلق';
+
+  const isHost = currentUser.name === r.host;
+  const grid   = document.getElementById('playersGrid');
+  const slots  = [];
+  for (let i = 0; i < r.maxPlayers; i++) {
+    const p = r.players[i];
+    if (p) {
+      const isMe     = p.name === currentUser.name;
+      const pIsHost  = p.name === r.host;
+      const avHtml   = (p.avatar && SVG_AVATARS[p.avatar])
+        ? `<div class="slot-av" style="background:transparent;padding:0;overflow:hidden">${SVG_AVATARS[p.avatar]}</div>`
+        : `<div class="slot-av" style="background:${p.color||hashColor(p.name)}">${initial(p.name)}</div>`;
+      // Host can kick anyone except themselves
+      const kickHtml = isHost && !pIsHost
+        ? `<button class="kick-btn" onclick="kickPlayer('${p.name}')">طرد</button>`
+        : '';
+      slots.push(`
+        <div class="player-slot${isMe?' me':''}">
+          ${pIsHost ? '<span class="host-crown">👑</span>' : ''}
+          ${kickHtml}
+          ${avHtml}
+          <div class="slot-name">${esc(p.name)}</div>
+          <div class="slot-badge">${isMe?'أنت ':''} ${pIsHost?'المضيف':''}</div>
+        </div>`);
+    } else {
+      slots.push('<div class="player-slot empty"><span style="font-size:26px">👤</span><small>فارغ</small></div>');
+    }
+  }
+  grid.innerHTML = slots.join('');
+
+  const startBtn = document.getElementById('startBtn');
+  const waitText = document.getElementById('waitingText');
+  // Host can start with 2+ players (even if room is set to max 6)
+  if (isHost && r.players.length >= 2) {
+    startBtn.style.display = '';
+    waitText.style.display = 'none';
+  } else {
+    startBtn.style.display = 'none';
+    waitText.style.display = '';
+    waitText.innerHTML = r.players.length < 2
+      ? '<span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span> في انتظار لاعب آخر على الأقل'
+      : '<span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span> في انتظار المضيف';
+  }
+}
+
+function kickPlayer(name) {
+  if (name === currentUser.name) return;
+  const rooms = DB.rooms();
+  const r = rooms[currentRoom];
+  if (!r || r.host !== currentUser.name) return;
+  r.players = r.players.filter(p => p.name !== name);
+  DB.saveRooms(rooms);
+  renderRoom();
+  notify(`تم طرد ${name} 🚫`);
+}
+
+function leaveRoom(silent=false) {
+  const rooms = DB.rooms();
+  const r = rooms[currentRoom];
+  if (r) {
+    r.players = r.players.filter(p => p.name !== currentUser.name);
+    if (r.players.length === 0) {
+      delete rooms[currentRoom];
+    } else if (r.host === currentUser.name) {
+      r.host = r.players[0].name;
+      notify(`${r.host} أصبح المضيف الجديد`);
+    }
+    DB.saveRooms(rooms);
+  }
+  clearInterval(roomPollTimer);
+  currentRoom = null;
+  if (!silent) backToHome();
+}
+
+function copyRoomCode() {
+  navigator.clipboard?.writeText(currentRoom).catch(()=>{});
+  notify('تم نسخ الكود 📋');
+}
+
+// ============================================================
+//  GAME ENGINE
+// ============================================================
+const CARD_VALUES = ['0','1','2','3','4','5','6','7','8','9','skip','reverse','draw2'];
+const WILD_VALUES = ['wild','wild4'];
+const GAME_COLORS = ['red','green','blue','yellow'];
+
+function createDeck() {
+  const deck = [];
+  for (const color of GAME_COLORS) {
+    for (const val of CARD_VALUES) {
+      deck.push({ color, value: val });
+      if (val !== '0') deck.push({ color, value: val });
+    }
+  }
+  for (const val of WILD_VALUES) for (let i=0; i<4; i++) deck.push({ color:'wild', value: val });
+  return shuffle(deck);
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i=a.length-1; i>0; i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function startGame() {
+  const rooms = DB.rooms();
+  const r = rooms[currentRoom];
+  if (!r || r.host !== currentUser.name || r.players.length < 2) return;
+
+  const deck = createDeck();
+  const hands = {};
+  r.players.forEach(p => { hands[p.name] = deck.splice(0,7); });
+
+  let first;
+  do { first = deck.splice(0,1)[0]; if (first.color==='wild') deck.push(first); } while (first.color==='wild');
+
+  r.status = 'ingame';
+  r.game = {
+    deck, discard: [first], hands,
+    currentColor: first.color,
+    currentPlayer: r.players[0].name,
+    direction: 1, turnIndex: 0,
+    players: r.players.map(p=>p.name),
+    playerMeta: Object.fromEntries(r.players.map(p=>[p.name,{avatar:p.avatar,color:p.color}])),
+    drawnThisTurn: false,
+    startTime: Date.now(), turnsPlayed: 0,
+    chat: r.chat || []
+  };
+  DB.saveRooms(rooms);
+  gameState = r.game;
+  clearInterval(roomPollTimer);
+  enterGame();
+}
+
+// ============================================================
+//  GAME UI
+// ============================================================
+function enterGame() {
+  showScreen('game');
+  gameStartTime = gameState.startTime;
+  renderGame();
+  if (gameState.currentPlayer !== currentUser.name) startGamePolling();
+}
+
+let gamePollTimer = null;
+function startGamePolling() {
+  clearInterval(gamePollTimer);
+  gamePollTimer = setInterval(() => {
+    const rooms = DB.rooms();
+    const r = rooms[currentRoom];
+    if (!r || !r.game) return;
+    gameState = r.game;
+    renderGame();
+    if (gameState.currentPlayer === currentUser.name) {
+      clearInterval(gamePollTimer);
+      notify('دورك! 🎴');
+    }
+    if (gameState.winner) { clearInterval(gamePollTimer); showWin(gameState.winner); }
+  }, 1200);
+}
+
+function renderGame() {
+  if (!gameState) return;
+  const gs = gameState;
+  const myHand = gs.hands[currentUser.name] || [];
+  const topCard = gs.discard[gs.discard.length-1];
+  const isMyTurn = gs.currentPlayer === currentUser.name;
+
+  document.getElementById('turnBanner').textContent = isMyTurn ? '⭐ دورك!' : `دور ${gs.currentPlayer}`;
+  document.getElementById('directionBadge').textContent = gs.direction === 1 ? '↻ اتجاه عقارب' : '↺ عكس عقارب';
+
+  const cb = document.getElementById('colorBadge');
+  cb.style.background = COLORS[gs.currentColor] || '#888';
+  cb.style.boxShadow  = `0 0 18px ${COLORS[gs.currentColor]||'#888'}`;
+
+  document.getElementById('drawPileCount').textContent = gs.deck.length;
+  document.getElementById('drawPile').style.opacity = isMyTurn && !gs.drawnThisTurn ? '1' : '0.55';
+  document.getElementById('discardPile').innerHTML = renderCardHTML(topCard, false, false, true);
+
+  renderOpponents();
+  renderHand(myHand, isMyTurn);
+
+  const unoBtn = document.getElementById('unoBtn');
+  unoBtn.classList.toggle('visible', isMyTurn && myHand.length === 2);
+
+  const myAv = document.getElementById('myAv');
+  const myMeta = gs.playerMeta?.[currentUser.name];
+  const myAvId = myMeta?.avatar || currentUser.avatar;
+  if (myAvId && SVG_AVATARS[myAvId]) {
+    setAvatarEl(myAv, myAvId, 34);
+  } else {
+    myAv.textContent = initial(currentUser.name);
+    myAv.style.background = currentUser.color || hashColor(currentUser.name);
+    myAv.style.borderRadius = '50%';
+  }
+  document.getElementById('myName').textContent = currentUser.name;
+  document.getElementById('myCardCount').textContent = `${myHand.length} بطاقة`;
+}
+
+function renderOpponents() {
+  const gs = gameState;
+  const opponents = gs.players.filter(p => p !== currentUser.name);
+  const row = document.getElementById('opponentsRow');
+  row.innerHTML = opponents.map(name => {
+    const hand = gs.hands[name] || [];
+    const isActive = gs.currentPlayer === name;
+    const cardBacks = Math.min(hand.length, 8);
+    const meta = gs.playerMeta?.[name];
+    const hasCharAv = meta?.avatar && SVG_AVATARS[meta.avatar];
+    const avInner = hasCharAv
+      ? SVG_AVATARS[meta.avatar]
+      : `<span style="font-size:16px;font-weight:900">${initial(name)}</span>`;
+    const avStyle = hasCharAv
+      ? `background:transparent;border:none;padding:0;overflow:hidden`
+      : `background:${meta?.color||hashColor(name)}`;
+    return `<div class="opponent-panel">
+      <div class="opp-av${isActive?' active-turn':''}" style="${avStyle}">${avInner}</div>
+      <div class="opp-name">${esc(name)}</div>
+      <div class="opp-cards">${'<div class="opp-card-back"></div>'.repeat(cardBacks)}</div>
+      <div class="opp-card-count">${hand.length} بطاقة</div>
+    </div>`;
+  }).join('');
+}
+
+function renderHand(hand, isMyTurn) {
+  const gs = gameState;
+  const topCard = gs.discard[gs.discard.length-1];
+  const container = document.getElementById('handCards');
+  container.innerHTML = hand.map((card, idx) => {
+    const playable = isMyTurn && !gs.drawnThisTurn && canPlay(card, topCard, gs.currentColor);
+    const cls = isMyTurn ? (playable ? 'playable' : 'not-playable') : '';
+    return `<div class="hand-card ${cls}" tabindex="${playable?0:-1}"
+      onclick="${playable?`playCard(${idx})`:''}"
+      onkeydown="if(event.key==='Enter'&&${playable})playCard(${idx})">${renderCardHTML(card,false,false,false)}</div>`;
+  }).join('');
+}
+
+function renderCardHTML(card, small=false, back=false, noCursor=false) {
+  if (!card) return '';
+  const nc = noCursor ? 'cursor:default;' : '';
+  if (card.color === 'wild') {
+    const label = card.value==='wild' ? 'WILD' : '+4';
+    return `<div class="card card-wild" style="${nc}">
+      <div class="card-tl">${label}</div>
+      <div class="wild-circles"><div class="wc wc-red"></div><div class="wc wc-green"></div><div class="wc wc-blue"></div><div class="wc wc-yellow"></div></div>
+      <div class="card-br">${label}</div>
+    </div>`;
+  }
+  const symbols = { skip:'🚫', reverse:'↩', draw2:'+2' };
+  const display  = symbols[card.value] || card.value;
+  const isSymbol = card.value in symbols;
+  return `<div class="card card-${card.color}" style="${nc}">
+    <div class="card-tl">${display}</div>
+    ${isSymbol ? `<div class="card-symbol">${display}</div>` : `<div class="card-number${small?' small':''}">${display}</div>`}
+    <div class="card-br">${display}</div>
+  </div>`;
+}
+
+function canPlay(card, topCard, currentColor) {
+  if (card.color === 'wild') return true;
+  if (card.color === currentColor) return true;
+  if (card.value === topCard.value) return true;
+  return false;
+}
+
+function playCard(idx) {
+  if (!gameState || gameState.currentPlayer !== currentUser.name) return;
+  const hand = gameState.hands[currentUser.name];
+  const card = hand[idx];
+  if (!card) return;
+  const topCard = gameState.discard[gameState.discard.length-1];
+  if (!canPlay(card, topCard, gameState.currentColor)) return;
+  if (card.color === 'wild') { pendingColor = { idx }; document.getElementById('colorPicker').classList.add('open'); return; }
+  applyCard(idx, card.color);
+}
+
+function pickColor(color) {
+  document.getElementById('colorPicker').classList.remove('open');
+  if (pendingColor === null) return;
+  const { idx } = pendingColor;
+  pendingColor = null;
+  applyCard(idx, color);
+}
+
+function applyCard(idx, chosenColor) {
+  const gs = gameState;
+  const hand = gs.hands[currentUser.name];
+  const card = hand.splice(idx, 1)[0];
+  gs.discard.push(card);
+  gs.currentColor = card.color === 'wild' ? chosenColor : card.color;
+  gs.drawnThisTurn = false;
+  gs.turnsPlayed++;
+
+  let skip = false;
+  if (card.value === 'reverse') { gs.direction *= -1; if (gs.players.length === 2) skip = true; }
+  if (card.value === 'skip') skip = true;
+  if (card.value === 'draw2') {
+    const next = nextPlayer(gs);
+    const drawn = gs.deck.splice(0,2);
+    if (!gs.hands[next]) gs.hands[next] = [];
+    gs.hands[next].push(...drawn);
+    skip = true; refillDeckIfNeeded(gs);
+  }
+  if (card.value === 'wild4') {
+    const next = nextPlayer(gs);
+    const drawn = gs.deck.splice(0,4);
+    if (!gs.hands[next]) gs.hands[next] = [];
+    gs.hands[next].push(...drawn);
+    skip = true; refillDeckIfNeeded(gs);
+  }
+
+  if (hand.length === 0) {
+    gs.winner = currentUser.name;
+    saveGameState(); showWin(currentUser.name); recordWin(currentUser.name); return;
+  }
+  advanceTurn(gs, skip);
+  saveGameState(); renderGame();
+  if (gs.currentPlayer !== currentUser.name) startGamePolling();
+}
+
+function drawCard() {
+  const gs = gameState;
+  if (gs.currentPlayer !== currentUser.name || gs.drawnThisTurn) return;
+  refillDeckIfNeeded(gs);
+  const card = gs.deck.splice(0,1)[0];
+  if (!card) return;
+  gs.hands[currentUser.name].push(card);
+  gs.drawnThisTurn = true;
+  const topCard = gs.discard[gs.discard.length-1];
+  if (canPlay(card, topCard, gs.currentColor)) {
+    drawnCard = { card, idx: gs.hands[currentUser.name].length - 1 };
+    document.getElementById('drawDecision').classList.add('visible');
+    document.getElementById('drawDecisionText').textContent = `سحبت: ${card.value} ${card.color==='wild'?'🌈':''} — هل تلعبها؟`;
+  } else {
+    drawnCard = null;
+    saveGameState(); renderGame();
+    setTimeout(() => endTurn(), 500);
+  }
+}
+
+function playDrawnCard() {
+  document.getElementById('drawDecision').classList.remove('visible');
+  if (!drawnCard) return;
+  const { card, idx } = drawnCard;
+  drawnCard = null;
+  if (card.color === 'wild') { pendingColor = { idx }; document.getElementById('colorPicker').classList.add('open'); return; }
+  applyCard(idx, card.color);
+}
+
+function keepDrawnCard() { document.getElementById('drawDecision').classList.remove('visible'); drawnCard = null; endTurn(); }
+
+function endTurn() {
+  const gs = gameState;
+  gs.drawnThisTurn = false;
+  advanceTurn(gs, false);
+  saveGameState(); renderGame();
+  if (gs.currentPlayer !== currentUser.name) startGamePolling();
+}
+
+function advanceTurn(gs, skip) {
+  const n = gs.players.length;
+  gs.turnIndex = ((gs.turnIndex + gs.direction * (skip ? 2 : 1)) % n + n) % n;
+  gs.currentPlayer = gs.players[gs.turnIndex];
+}
+
+function nextPlayer(gs) {
+  const n  = gs.players.length;
+  const ni = ((gs.turnIndex + gs.direction) % n + n) % n;
+  return gs.players[ni];
+}
+
+function refillDeckIfNeeded(gs) {
+  if (gs.deck.length < 4) {
+    const top = gs.discard.pop();
+    gs.deck = shuffle(gs.discard);
+    gs.discard = [top];
+  }
+}
+
+function saveGameState() {
+  const rooms = DB.rooms();
+  if (!rooms[currentRoom]) return;
+  rooms[currentRoom].game = gameState;
+  DB.saveRooms(rooms);
+}
+
+function shoutUno() {
+  if (!gameState || gameState.hands[currentUser.name]?.length !== 2) return;
+  gameState.unoCalled = currentUser.name;
+  saveGameState(); flashUno(currentUser.name); notify('قلت UNO! 🎉');
+}
+
+function flashUno(name) {
+  const el = document.getElementById('unoFlashText');
+  el.textContent = name === currentUser.name ? 'UNO!' : `${name} قال UNO!`;
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 700);
+}
+
+function recordWin(winner) {
+  const users = DB.users();
+  if (users[winner]) { users[winner].wins = (users[winner].wins||0)+1; users[winner].games = (users[winner].games||0)+1; }
+  DB.saveUsers(users);
+}
+
+// ============================================================
+//  WIN SCREEN
+// ============================================================
+function showWin(winner) {
+  const isMe = winner === currentUser.name;
+  const winnerData = DB.users()[winner] || {};
+  const wAvId = winnerData.avatar || 'curly';
+  const winEl = document.getElementById('winEmoji');
+  if (SVG_AVATARS[wAvId]) {
+    winEl.innerHTML = '';
+    const avDiv = document.createElement('div');
+    avDiv.style.cssText = 'width:72px;height:72px;border-radius:50%;overflow:hidden;margin:0 auto;border:3px solid var(--gold);box-shadow:0 0 20px rgba(240,180,41,0.4)';
+    avDiv.innerHTML = SVG_AVATARS[wAvId];
+    winEl.appendChild(avDiv);
+    if (isMe) {
+      const trophy = document.createElement('span');
+      trophy.textContent = '🏆';
+      trophy.style.cssText = 'position:absolute;font-size:30px;top:-10px;right:-10px';
+      avDiv.style.position = 'relative';
+      avDiv.appendChild(trophy);
+    }
+  } else {
+    winEl.textContent = isMe ? '🏆' : '😔';
+  }
+  document.getElementById('winTitle').textContent  = isMe ? 'فزت!' : `${winner} فاز!`;
+  document.getElementById('winSub').textContent    = isMe ? 'أحسنت يا بطل! 🎉' : 'حظ أحسن المرة الجاية';
+  document.getElementById('winCards').textContent  = gameState?.turnsPlayed || 0;
+  document.getElementById('winTime').textContent   = Math.floor((Date.now()-(gameStartTime||Date.now()))/1000) + 'ث';
+  document.getElementById('winOverlay').classList.add('open');
+}
+
+function closeWin() { document.getElementById('winOverlay').classList.remove('open'); }
+
+function backToLobby() {
+  document.getElementById('winOverlay').classList.remove('open');
+  clearInterval(gamePollTimer);
+  gameState = null;
+  const rooms = DB.rooms();
+  if (rooms[currentRoom]) { rooms[currentRoom].status = 'waiting'; rooms[currentRoom].game = null; DB.saveRooms(rooms); }
+  enterRoom();
+}
+
+// ============================================================
+//  CHAT  (with avatar + sender name)
+// ============================================================
+function openChat()  { document.getElementById('chatOverlay').classList.add('open');    renderChat(); }
+function closeChat() { document.getElementById('chatOverlay').classList.remove('open'); }
+
+function renderChat() {
+  const rooms = DB.rooms();
+  const r = rooms[currentRoom];
+  if (!r) return;
+  const msgs = r.chat || [];
+  const el = document.getElementById('chatMessages');
+  el.innerHTML = msgs.map(m => {
+    if (m.system) return `<div class="chat-msg"><div class="chat-system">📢 ${esc(m.text)}</div></div>`;
+    const isMe     = m.from === currentUser.name;
+    const userData = DB.users()[m.from] || {};
+    const avId     = userData.avatar || 'curly';
+    const avSvg    = SVG_AVATARS[avId] || SVG_AVATARS['curly'];
+    if (isMe) {
+      const myAvId = currentUser.avatar || 'curly';
+      const myAvSvg = SVG_AVATARS[myAvId] || SVG_AVATARS['curly'];
+      return `<div class="chat-msg me">
+        <div class="msg-me-meta">
+          <span class="msg-sender">${esc(m.from)}</span>
+          <div class="msg-avatar-svg">${myAvSvg}</div>
+        </div>
+        <div class="msg-bubble">${esc(m.text)}</div>
+      </div>`;
+    }
+    return `<div class="chat-msg other">
+      <div class="msg-meta">
+        <div class="msg-avatar-svg">${avSvg}</div>
+        <span class="msg-sender">${esc(m.from)}</span>
+      </div>
+      <div class="msg-bubble">${esc(m.text)}</div>
+    </div>`;
+  }).join('');
+  el.scrollTop = el.scrollHeight;
+}
+
+function sendMsg() {
+  const inp  = document.getElementById('chatInp');
+  const text = inp.value.trim();
+  if (!text) return;
+  const rooms = DB.rooms();
+  const r = rooms[currentRoom];
+  if (!r) return;
+  if (!r.chat) r.chat = [];
+  r.chat.push({ from: currentUser.name, text, time: Date.now() });
+  if (r.chat.length > 100) r.chat = r.chat.slice(-100);
+  DB.saveRooms(rooms);
+  if (gameState) { gameState.chat = r.chat; saveGameState(); }
+  inp.value = '';
+  renderChat();
+}
+
+// ============================================================
+//  CONFIRM / MODALS
+// ============================================================
+function confirmLeaveGame() {
+  showConfirm('مغادرة اللعبة','هل تريد مغادرة اللعبة؟ ستخسر الجولة الحالية.', () => {
+    clearInterval(gamePollTimer); gameState = null; leaveRoom();
+  });
+}
+
+function backToHome() { showScreen('home'); currentRoom = null; gameState = null; renderRooms(); }
+
+function showConfirm(title, msg, onYes) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMsg').textContent   = msg;
+  document.getElementById('confirmOverlay').classList.add('open');
+  document.getElementById('confirmYes').onclick = () => { closeConfirm(); onYes(); };
+}
+function closeConfirm() { document.getElementById('confirmOverlay').classList.remove('open'); }
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ============================================================
+//  NOTIFICATIONS
+// ============================================================
+function notify(msg, duration=2500) {
+  const area = document.getElementById('notifArea');
+  const el = document.createElement('div');
+  el.className = 'notif'; el.textContent = msg;
+  area.appendChild(el);
+  setTimeout(() => { el.classList.add('fade-out'); setTimeout(() => el.remove(), 400); }, duration);
+}
+function showErr(id, msg) { document.getElementById(id).textContent = msg; }
+
+// ============================================================
+//  SPLASH BG CARDS
+// ============================================================
+function buildSplashCards() {
+  const container = document.getElementById('splashBgCards');
+  const colors = ['#e53935','#43a047','#1e88e5','#fdd835'];
+  for (let i=0; i<14; i++) {
+    const el = document.createElement('div');
+    el.className = 'splash-bg-card';
+    el.style.cssText = `background:${colors[i%4]};top:${Math.random()*100}%;left:${Math.random()*100}%;--rot:${(Math.random()-.5)*70}deg;animation-delay:${Math.random()*5}s;animation-duration:${7+Math.random()*7}s`;
+    container.appendChild(el);
+  }
+}
+
+// ============================================================
+//  THEME TOGGLE
+// ============================================================
+function initTheme() {
+  const saved = localStorage.getItem('uno_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('uno_theme', next);
+  updateThemeIcon(next);
+}
+
+function updateThemeIcon(theme) {
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+// ============================================================
+//  PROFILE EDIT
+// ============================================================
+function openProfileModal() {
+  document.getElementById('editNameInput').value = currentUser.name;
+  document.getElementById('editCurrPass').value  = '';
+  document.getElementById('editNewPass').value   = '';
+  document.getElementById('editNewPass2').value  = '';
+  document.getElementById('profileEditErr').textContent = '';
+
+  const preview = document.getElementById('profileAvatarPreview');
+  setAvatarEl(preview, currentUser.avatar || 'curly', 76);
+
+  window._profileAvatar = currentUser.avatar || 'curly';
+  buildProfileAvatarPicker();
+  openModal('profileModal');
+}
+
+function buildProfileAvatarPicker() {
+  const el = document.getElementById('profileAvatarPicker');
+  if (!el) return;
+  const chosen = window._profileAvatar || 'curly';
+  el.innerHTML = CHAR_AVATARS.map(a => `
+    <button type="button" onclick="pickProfileAvatar(this,'${a.id}')"
+      style="width:52px;height:52px;border-radius:50%;padding:0;overflow:hidden;cursor:pointer;
+             transition:all .2s;border:3px solid ${a.id===chosen?'var(--gold)':'rgba(255,255,255,0.12)'};
+             box-shadow:${a.id===chosen?'0 0 0 2px rgba(240,180,41,0.35)':'none'};
+             background:transparent;flex-shrink:0;"
+      title="${a.label}">${SVG_AVATARS[a.id]}</button>
+  `).join('');
+}
+
+function pickProfileAvatar(btn, av) {
+  document.querySelectorAll('#profileAvatarPicker button').forEach(b => {
+    b.style.border = '3px solid rgba(255,255,255,0.12)';
+    b.style.boxShadow = 'none';
+  });
+  btn.style.border = '3px solid var(--gold)';
+  btn.style.boxShadow = '0 0 0 2px rgba(240,180,41,0.35)';
+  window._profileAvatar = av;
+  const preview = document.getElementById('profileAvatarPreview');
+  setAvatarEl(preview, av, 76);
+}
+
+function saveProfile() {
+  const newName  = document.getElementById('editNameInput').value.trim();
+  const currPass = document.getElementById('editCurrPass').value;
+  const newPass  = document.getElementById('editNewPass').value;
+  const newPass2 = document.getElementById('editNewPass2').value;
+  const err      = document.getElementById('profileEditErr');
+  err.textContent = '';
+
+  const users   = DB.users();
+  const oldData = users[currentUser.name];
+  if (!oldData) { err.textContent = 'خطأ: البيانات مش موجودة'; return; }
+
+  // Validate name
+  if (newName.length < 3 || newName.length > 16) {
+    err.textContent = 'الاسم بين ٣–١٦ حرف'; return;
+  }
+  const nameChanged = newName !== currentUser.name;
+  if (nameChanged && users[newName]) {
+    err.textContent = 'الاسم ده موجود بالفعل'; return;
+  }
+
+  // Validate password (only if any pass field has value)
+  let newHashedPass = oldData.pass;
+  const wantsPassChange = currPass || newPass || newPass2;
+  if (wantsPassChange) {
+    if (oldData.pass !== btoa(currPass)) {
+      err.textContent = 'كلمة السر الحالية غلط'; return;
+    }
+    if (newPass.length < 6) {
+      err.textContent = 'كلمة السر الجديدة ٦ أحرف على الأقل'; return;
+    }
+    if (newPass !== newPass2) {
+      err.textContent = 'كلمات السر الجديدة مش متطابقة'; return;
+    }
+    newHashedPass = btoa(newPass);
+  }
+
+  const newAvatar = window._profileAvatar || currentUser.avatar || 'curly';
+  const updatedData = { ...oldData, pass: newHashedPass, avatar: newAvatar, color: hashColor(newName) };
+
+  if (nameChanged) {
+    users[newName] = updatedData;
+    delete users[currentUser.name];
+    DB.saveUsers(users);
+    DB.saveSession({ name: newName });
+    currentUser = { name: newName, ...updatedData };
+  } else {
+    users[currentUser.name] = updatedData;
+    DB.saveUsers(users);
+    currentUser = { name: currentUser.name, ...updatedData };
+  }
+
+  closeModal('profileModal');
+  notify('تم حفظ التعديلات ✅');
+  enterHome();
+}
+
+// ============================================================
+//  USER MENU TOGGLE
+// ============================================================
+function toggleUserMenu() {
+  const wrap = document.getElementById('userMenuWrap');
+  if (wrap.classList.contains('open')) {
+    closeUserMenu();
+  } else {
+    wrap.classList.add('open');
+    setTimeout(() => document.addEventListener('click', outsideMenuClick, true), 10);
+  }
+}
+function closeUserMenu() {
+  const wrap = document.getElementById('userMenuWrap');
+  if (wrap) wrap.classList.remove('open');
+  document.removeEventListener('click', outsideMenuClick, true);
+}
+function outsideMenuClick(e) {
+  const wrap = document.getElementById('userMenuWrap');
+  if (wrap && !wrap.contains(e.target)) { closeUserMenu(); }
+  else if (wrap && wrap.classList.contains('open')) {
+    setTimeout(() => document.addEventListener('click', outsideMenuClick, true), 10);
+  }
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+initTheme();
+buildSplashCards();
+autoLogin();
+
+// Periodic home refresh
+setInterval(() => {
+  if (document.getElementById('home').classList.contains('active')) renderRooms();
+}, 3000);
+</script>
+</body>
+  </html>
